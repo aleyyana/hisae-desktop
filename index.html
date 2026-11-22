@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Hisae — Desktop</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+<main class="desktop">
+
+
+    <!-- =====================================
+         TOP BAR
+    ====================================== -->
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <span class="apple-logo">●</span>
+
+            <span class="menu-item active">
+                Finder
+            </span>
+
+            <span class="menu-item">
+                File
+            </span>
+
+            <span class="menu-item">
+                Edit
+            </span>
+
+            <span class="menu-item">
+                View
+            </span>
+
+            <span class="menu-item">
+                Window
+            </span>
+
+        </div>
+
+
+        <div class="topbar-right">
+
+            <span>⌁</span>
+
+            <span>◉</span>
+
+            <span>▰</span>
+
+            <span id="date"></span>
+
+            <span id="time"></span>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================
+         DESKTOP ICONS
+    ====================================== -->
+
+    <section class="desktop-icons">
+
+
+        <div
+            class="desktop-icon"
+            data-app="finder"
+        >
+
+            <div class="icon-folder">
+                📁
+            </div>
+
+            <span>
+                Hisae
+            </span>
+
+        </div>
+
+
+
+        <div
+            class="desktop-icon"
+            data-app="work"
+        >
+
+            <div class="icon-folder">
+                📁
+            </div>
+
+            <span>
+                Work
+            </span>
+
+        </div>
+
+
+
+        <div
+            class="desktop-icon"
+            data-app="photos"
+        >
+
+            <div class="icon-folder">
+                📁
+            </div>
+
+            <span>
+                Photos
+            </span>
+
+        </div>
+
+
+
+        <div class="desktop-icon">
+
+            <div class="icon-folder">
+                🗑️
+            </div>
+
+            <span>
+                Trash
+            </span>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================
+         WINDOWS
+    ====================================== -->
+
+
+    <!-- FINDER -->
+
+    <div
+        class="window"
+        id="finder"
+        data-app="finder"
+        style="left: 18%; top: 15%;"
+    >
+
+        <div class="window-header">
+
+
+            <div class="window-buttons">
+
+                <button
+                    class="window-button close"
+                ></button>
+
+                <button
+                    class="window-button minimize"
+                ></button>
+
+                <button
+                    class="window-button maximize"
+                ></button>
+
+            </div>
+
+
+            <div class="window-title">
+
+                Hisae
+
+            </div>
+
+        </div>
+
+
+
+        <div class="window-content finder-content">
+
+            <div class="welcome-icon">
+                ♡
+            </div>
+
+            <h1>
+                Hisae
+            </h1>
+
+            <p>
+                Welcome to my MacBook.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- PHOTOS -->
+
+    <div
+        class="window"
+        id="photos"
+        data-app="photos"
+        style="left: 32%; top: 20%; display:none;"
+    >
+
+        <div class="window-header">
+
+            <div class="window-buttons">
+
+                <button
+                    class="window-button close"
+                ></button>
+
+                <button
+                    class="window-button minimize"
+                ></button>
+
+                <button
+                    class="window-button maximize"
+                ></button>
+
+            </div>
+
+
+            <div class="window-title">
+
+                Photos
+
+            </div>
+
+        </div>
+
+
+        <div class="window-content">
+
+            <div class="welcome-icon">
+                📸
+            </div>
+
+            <h1>
+                Hisae's Photos
+            </h1>
+
+            <p>
+                Nothing suspicious here.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- MESSAGES -->
+
+    <div
+        class="window"
+        id="messages"
+        data-app="messages"
+        style="left: 25%; top: 25%; display:none;"
+    >
+
+        <div class="window-header">
+
+            <div class="window-buttons">
+
+                <button
+                    class="window-button close"
+                ></button>
+
+                <button
+                    class="window-button minimize"
+                ></button>
+
+                <button
+                    class="window-button maximize"
+                ></button>
+
+            </div>
+
+
+            <div class="window-title">
+
+                Messages
+
+            </div>
+
+        </div>
+
+
+        <div class="window-content">
+
+            <div class="welcome-icon">
+                💬
+            </div>
+
+            <h1>
+                Messages
+            </h1>
+
+            <p>
+                No new messages.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- MAIL -->
+
+    <div
+        class="window"
+        id="mail"
+        data-app="mail"
+        style="left: 40%; top: 18%; display:none;"
+    >
+
+        <div class="window-header">
+
+            <div class="window-buttons">
+
+                <button
+                    class="window-button close"
+                ></button>
+
+                <button
+                    class="window-button minimize"
+                ></button>
+
+                <button
+                    class="window-button maximize"
+                ></button>
+
+            </div>
+
+
+            <div class="window-title">
+
+                Mail
+
+            </div>
+
+        </div>
+
+
+        <div class="window-content">
+
+            <div class="welcome-icon">
+                ✉
+            </div>
+
+            <h1>
+                Mail
+            </h1>
+
+            <p>
+                3 unread messages.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================
+         DOCK
+    ====================================== -->
+
+    <nav class="dock">
+
+
+        <div
+            class="dock-item"
+            data-app="finder"
+        >
+
+            <span>
+                📁
+            </span>
+
+            <small>
+                Finder
+            </small>
+
+        </div>
+
+
+
+        <div
+            class="dock-item"
+            data-app="photos"
+        >
+
+            <span>
+                📸
+            </span>
+
+            <small>
+                Photos
+            </small>
+
+        </div>
+
+
+
+        <div
+            class="dock-item"
+            data-app="messages"
+        >
+
+            <span>
+                💬
+            </span>
+
+            <small>
+                Messages
+            </small>
+
+        </div>
+
+
+
+        <div
+            class="dock-item"
+            data-app="mail"
+        >
+
+            <span>
+                ✉️
+            </span>
+
+            <small>
+                Mail
+            </small>
+
+        </div>
+
+
+
+        <div class="dock-separator"></div>
+
+
+
+        <div class="dock-item">
+
+            <span>
+                🗑️
+            </span>
+
+            <small>
+                Trash
+            </small>
+
+        </div>
+
+
+    </nav>
+
+
+</main>
+
+
+<script src="js/main.js"></script>
+
+</body>
+
+</html>
