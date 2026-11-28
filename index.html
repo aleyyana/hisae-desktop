@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 
 <head>
 
@@ -10,1220 +10,549 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Hisae — Desktop</title>
+    <title>Hisae's Desktop</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link
+        rel="stylesheet"
+        href="./css/main.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="./css/windows.css"
+    >
 
 </head>
 
 
 <body>
 
-<main class="desktop">
+
+    <!-- =====================================================
+         DESKTOP
+    ====================================================== -->
+
+    <main id="desktop">
 
 
-    <!-- =====================================
-         TOP BAR
-    ====================================== -->
+        <!-- =================================================
+             TOP BAR
+        ================================================== -->
 
-    <header class="topbar">
+        <header class="topbar">
 
-        <div class="topbar-left">
+            <div class="topbar-left">
 
-            <span class="apple-logo">●</span>
+                <span class="apple-logo">✦</span>
 
-            <span class="menu-item active">
-                Finder
-            </span>
+                <span class="topbar-item active">
+                    Hisae
+                </span>
 
-            <span class="menu-item">
-                File
-            </span>
+                <span class="topbar-item">
+                    File
+                </span>
 
-            <span class="menu-item">
-                Edit
-            </span>
+                <span class="topbar-item">
+                    Edit
+                </span>
 
-            <span class="menu-item">
-                View
-            </span>
+                <span class="topbar-item">
+                    View
+                </span>
 
-            <span class="menu-item">
-                Window
-            </span>
-
-        </div>
+            </div>
 
 
-        <div class="topbar-right">
+            <div class="topbar-right">
 
-            <span>⌁</span>
+                <span class="topbar-icon">⌁</span>
+                <span class="topbar-icon">◐</span>
+                <span class="topbar-icon">⌁</span>
 
-            <span>◉</span>
+                <span id="clock">
+                </span>
 
-            <span>▰</span>
+            </div>
 
-            <span id="date"></span>
-
-            <span id="time"></span>
-
-        </div>
-
-    </header>
+        </header>
 
 
 
-    <!-- =====================================
-         DESKTOP ICONS
-    ====================================== -->
+        <!-- =================================================
+             DESKTOP ICONS
+        ================================================== -->
 
-    <section class="desktop-icons">
+        <section class="desktop-icons">
 
 
-        <div
-            class="desktop-icon"
+            <button
+                class="desktop-icon"
+                data-open="finder"
+            >
+
+                <div class="icon-image">
+                    📁
+                </div>
+
+                <span>
+                    Finder
+                </span>
+
+            </button>
+
+
+            <button
+                class="desktop-icon"
+                data-open="gallery"
+            >
+
+                <div class="icon-image">
+                    🖼️
+                </div>
+
+                <span>
+                    Gallery
+                </span>
+
+            </button>
+
+
+            <button
+                class="desktop-icon"
+                data-open="notes"
+            >
+
+                <div class="icon-image">
+                    📝
+                </div>
+
+                <span>
+                    Notes
+                </span>
+
+            </button>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             WINDOWS
+        ================================================== -->
+
+
+        <!-- ================= FINDER ================= -->
+
+        <section
+            class="window"
+            id="finder"
             data-app="finder"
         >
 
-            <div class="icon-folder">
-                📁
-            </div>
+            <div class="window-header">
 
-            <span>
-                Hisae
-            </span>
-
-        </div>
-
-
-
-        <div
-            class="desktop-icon"
-            data-app="work"
-        >
-
-            <div class="icon-folder">
-                📁
-            </div>
-
-            <span>
-                Work
-            </span>
-
-        </div>
-
-
-
-        <div
-            class="desktop-icon"
-            data-app="photos"
-        >
-
-            <div class="icon-folder">
-                📁
-            </div>
-
-            <span>
-                Photos
-            </span>
-
-        </div>
-
-
-
-        <div class="desktop-icon">
-
-            <div class="icon-folder">
-                🗑️
-            </div>
-
-            <span>
-                Trash
-            </span>
-
-        </div>
-
-    </section>
-
-
-
-    <!-- =====================================
-         WINDOWS
-    ====================================== -->
-
-
-    <!-- FINDER -->
-
-<!-- =====================================
-     FINDER
-====================================== -->
-
-<div
-    class="window finder-window"
-    id="finder"
-    data-app="finder"
-    style="left: 18%; top: 15%;"
->
-
-    <div class="window-header">
-
-        <div class="window-buttons">
-
-            <button class="window-button close"></button>
-
-            <button class="window-button minimize"></button>
-
-            <button class="window-button maximize"></button>
-
-        </div>
-
-        <div class="window-title">
-            Hisae
-        </div>
-
-    </div>
-
-
-    <div class="finder">
-
-
-        <!-- =================================
-             SIDEBAR
-        ================================== -->
-
-        <aside class="finder-sidebar">
-
-            <div class="sidebar-section">
-
-                <span class="sidebar-label">
-                    FAVORITES
-                </span>
-
-
-                <button
-                    class="sidebar-item active"
-                    data-path="home"
-                >
-
-                    <span class="sidebar-icon">
-                        🏠
-                    </span>
-
-                    <span>
-                        Hisae
-                    </span>
-
-                </button>
-
-
-                <button
-                    class="sidebar-item"
-                    data-path="desktop"
-                >
-
-                    <span class="sidebar-icon">
-                        🖥
-                    </span>
-
-                    <span>
-                        Desktop
-                    </span>
-
-                </button>
-
-
-                <button
-                    class="sidebar-item"
-                    data-path="documents"
-                >
-
-                    <span class="sidebar-icon">
-                        📄
-                    </span>
-
-                    <span>
-                        Documents
-                    </span>
-
-                </button>
-
-
-                <button
-                    class="sidebar-item"
-                    data-path="downloads"
-                >
-
-                    <span class="sidebar-icon">
-                        ↓
-                    </span>
-
-                    <span>
-                        Downloads
-                    </span>
-
-                </button>
-
-            </div>
-
-
-
-            <div class="sidebar-section">
-
-                <span class="sidebar-label">
-                    PLACES
-                </span>
-
-
-                <button
-                    class="sidebar-item"
-                    data-path="work"
-                >
-
-                    <span class="sidebar-icon">
-                        💼
-                    </span>
-
-                    <span>
-                        Work
-                    </span>
-
-                </button>
-
-
-                <button
-                    class="sidebar-item"
-                    data-path="photos"
-                >
-
-                    <span class="sidebar-icon">
-                        📸
-                    </span>
-
-                    <span>
-                        Photos
-                    </span>
-
-                </button>
-
-
-                <button
-                    class="sidebar-item"
-                    data-path="music"
-                >
-
-                    <span class="sidebar-icon">
-                        ♫
-                    </span>
-
-                    <span>
-                        Music
-                    </span>
-
-                </button>
-
-            </div>
-
-
-
-            <div class="sidebar-section">
-
-                <span class="sidebar-label">
-                    PRIVATE
-                </span>
-
-
-                <button
-                    class="sidebar-item private-item"
-                    data-path="private"
-                >
-
-                    <span class="sidebar-icon">
-                        🔒
-                    </span>
-
-                    <span>
-                        Private
-                    </span>
-
-                </button>
-
-            </div>
-
-        </aside>
-
-
-
-        <!-- =================================
-             MAIN CONTENT
-        ================================== -->
-
-        <section class="finder-main">
-
-
-            <!-- TOOLBAR -->
-
-            <div class="finder-toolbar">
-
-
-                <div class="finder-navigation">
+                <div class="window-buttons">
 
                     <button
-                        id="finderBack"
-                        class="finder-nav-button"
-                    >
+                        class="window-button close"
+                        aria-label="Close"
+                    ></button>
+
+                    <button
+                        class="window-button minimize"
+                        aria-label="Minimize"
+                    ></button>
+
+                    <button
+                        class="window-button maximize"
+                        aria-label="Maximize"
+                    ></button>
+
+                </div>
+
+
+                <div class="window-title">
+
+                    Finder
+
+                </div>
+
+            </div>
+
+
+            <div class="window-content finder-content">
+
+                <aside class="finder-sidebar">
+
+                    <div class="sidebar-title">
+                        Favorites
+                    </div>
+
+                    <button class="sidebar-item active">
+                        🏠 Home
+                    </button>
+
+                    <button class="sidebar-item">
+                        🖼️ Gallery
+                    </button>
+
+                    <button class="sidebar-item">
+                        ⭐ Favorites
+                    </button>
+
+                    <div class="sidebar-title">
+                        Places
+                    </div>
+
+                    <button class="sidebar-item">
+                        💻 Hisae's Mac
+                    </button>
+
+                </aside>
+
+
+                <div class="finder-main">
+
+                    <div class="finder-folder-grid">
+
+                        <button class="folder">
+                            <span>📁</span>
+                            Documents
+                        </button>
+
+                        <button class="folder">
+                            <span>📁</span>
+                            Pictures
+                        </button>
+
+                        <button class="folder">
+                            <span>📁</span>
+                            Downloads
+                        </button>
+
+                        <button class="folder">
+                            <span>📁</span>
+                            Projects
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= CALENDAR ================= -->
+
+        <section
+            class="window calendar-window"
+            id="calendar"
+            data-app="calendar"
+            style="left: 20%; top: 15%;"
+        >
+
+            <div class="window-header">
+
+                <div class="window-buttons">
+                    <button class="window-button close" aria-label="Close"></button>
+                    <button class="window-button minimize" aria-label="Minimize"></button>
+                    <button class="window-button maximize" aria-label="Maximize"></button>
+                </div>
+
+                <div class="window-title">
+                    Calendar
+                </div>
+
+            </div>
+
+
+            <div class="window-content calendar-content">
+
+                <div class="calendar-toolbar">
+
+                    <button id="previous-month">
                         ‹
                     </button>
 
-                    <button
-                        id="finderForward"
-                        class="finder-nav-button"
-                    >
+                    <h2 id="calendar-month">
+                        November 2026
+                    </h2>
+
+                    <button id="next-month">
                         ›
                     </button>
 
                 </div>
 
 
+                <div class="calendar-weekdays">
+
+                    <span>Sun</span>
+                    <span>Mon</span>
+                    <span>Tue</span>
+                    <span>Wed</span>
+                    <span>Thu</span>
+                    <span>Fri</span>
+                    <span>Sat</span>
+
+                </div>
+
+
                 <div
-                    class="finder-path"
-                    id="finderPath"
+                    class="calendar-days"
+                    id="calendar-days"
+                ></div>
+
+                <div
+                class="calendar-events"
+                id="calendar-events"
                 >
-                    Hisae
+                <div class="no-events">
+                    Select a day ♡
+                </div>
                 </div>
 
+                <div
+    class="event-panel"
+    id="event-panel"
+>
 
-                <div class="finder-search">
+    <button
+        class="event-panel-close"
+        id="event-panel-close"
+        aria-label="Close"
+    >
+        ×
+    </button>
 
-                    <span>
-                        ⌕
-                    </span>
+    <div class="event-panel-type" id="event-panel-type">
+        STREAM
+    </div>
 
-                    <input
-                        type="text"
-                        id="finderSearch"
-                        placeholder="Search"
-                    >
+    <h3
+        class="event-panel-title"
+        id="event-panel-title"
+    >
+        Twitch stream
+    </h3>
 
+    <div
+        class="event-panel-date"
+        id="event-panel-date"
+    >
+        Saturday, November 28
+    </div>
+
+    <div
+        class="event-panel-time"
+        id="event-panel-time"
+    >
+        20:00
+    </div>
+
+    <div
+        class="event-panel-description"
+        id="event-panel-description"
+    >
+        Just Chatting + gaming
+    </div>
+
+    <div
+        class="event-panel-location"
+        id="event-panel-location"
+    >
+        ♡ Twitch
+    </div>
+
+
+            </div>
+
+        </section>  
+
+
+
+        <!-- ================= NOTES ================= -->
+
+        <section
+            class="window"
+            id="notes"
+            data-app="notes"
+        >
+
+            <div class="window-header">
+
+                <div class="window-buttons">
+
+                    <button
+                        class="window-button close"
+                    ></button>
+
+                    <button
+                        class="window-button minimize"
+                    ></button>
+
+                    <button
+                        class="window-button maximize"
+                    ></button>
+
+                </div>
+
+                <div class="window-title">
+                    Notes
                 </div>
 
             </div>
 
 
+            <div class="window-content notes-content">
 
-            <!-- CONTENT -->
-
-            <div
-                class="finder-content"
-                id="finderContent"
-            >
-
-                <!-- JS injecte les fichiers ici -->
-
-            </div>
+                <input
+                    type="text"
+                    id="note-title"
+                    placeholder="Note title..."
+                >
 
 
+                <textarea
+                    id="note-text"
+                    placeholder="Write something..."
+                ></textarea>
 
-            <!-- STATUS BAR -->
 
-            <div class="finder-status">
-
-                <span id="finderItemCount">
-                    0 items
-                </span>
-
-                <span>
-                    42.8 GB available
-                </span>
+                <div class="notes-status">
+                    Saved automatically
+                </div>
 
             </div>
 
         </section>
 
-    </div>
-
-</div>
 
 
+        <!-- ================= GALLERY ================= -->
 
-    <!-- PHOTOS -->
+        <section
+            class="window"
+            id="gallery"
+            data-app="gallery"
+        >
 
-    <div
-        class="window"
-        id="photos"
-        data-app="photos"
-        style="left: 32%; top: 20%; display:none;"
-    >
+            <div class="window-header">
 
-        <div class="window-header">
+                <div class="window-buttons">
 
-            <div class="window-buttons">
+                    <button
+                        class="window-button close"
+                    ></button>
 
-                <button
-                    class="window-button close"
-                ></button>
+                    <button
+                        class="window-button minimize"
+                    ></button>
 
-                <button
-                    class="window-button minimize"
-                ></button>
+                    <button
+                        class="window-button maximize"
+                    ></button>
 
-                <button
-                    class="window-button maximize"
-                ></button>
+                </div>
 
-            </div>
-
-
-            <div class="window-title">
-
-                Photos
-
-            </div>
-
-        </div>
-
-
-        <div class="window-content">
-
-            <div class="welcome-icon">
-                📸
-            </div>
-
-            <h1>
-                Hisae's Photos
-            </h1>
-
-            <p>
-                Nothing suspicious here.
-            </p>
-
-        </div>
-
-    </div>
-
-
-
-    <!-- MESSAGES -->
-
-    <div
-        class="window"
-        id="messages"
-        data-app="messages"
-        style="left: 25%; top: 25%; display:none;"
-    >
-
-        <div class="window-header">
-
-            <div class="window-buttons">
-
-                <button
-                    class="window-button close"
-                ></button>
-
-                <button
-                    class="window-button minimize"
-                ></button>
-
-                <button
-                    class="window-button maximize"
-                ></button>
+                <div class="window-title">
+                    Gallery
+                </div>
 
             </div>
 
 
-            <div class="window-title">
+            <div class="window-content gallery-content">
 
-                Messages
+                <div class="gallery-grid">
 
-            </div>
+                    <div class="gallery-placeholder">
+                        Photo 01
+                    </div>
 
-        </div>
+                    <div class="gallery-placeholder">
+                        Photo 02
+                    </div>
 
+                    <div class="gallery-placeholder">
+                        Photo 03
+                    </div>
 
-        <div class="window-content">
+                    <div class="gallery-placeholder">
+                        Photo 04
+                    </div>
 
-            <div class="welcome-icon">
-                💬
-            </div>
-
-            <h1>
-                Messages
-            </h1>
-
-            <p>
-                No new messages.
-            </p>
-
-        </div>
-
-    </div>
-
-
-
-    <!-- MAIL -->
-
-    <div
-        class="window"
-        id="mail"
-        data-app="mail"
-        style="left: 40%; top: 18%; display:none;"
-    >
-
-        <div class="window-header">
-
-            <div class="window-buttons">
-
-                <button
-                    class="window-button close"
-                ></button>
-
-                <button
-                    class="window-button minimize"
-                ></button>
-
-                <button
-                    class="window-button maximize"
-                ></button>
+                </div>
 
             </div>
 
+        </section>
 
-            <div class="window-title">
 
-                Mail
 
-            </div>
+        <!-- =================================================
+             DOCK
+        ================================================== -->
 
-        </div>
+        <nav class="dock">
 
 
-        <div class="window-content">
-
-            <div class="welcome-icon">
-                ✉
-            </div>
-
-            <h1>
-                Mail
-            </h1>
-
-            <p>
-                3 unread messages.
-            </p>
-
-        </div>
-
-    </div>
-
-    <!-- =====================================
-     NOTES
-====================================== -->
-
-<div
-    class="window app-window"
-    id="notes"
-    data-app="notes"
-    style="left: 15%; top: 18%; display:none;"
->
-
-    <div class="window-header">
-
-        <div class="window-buttons">
-
-            <button class="window-button close"></button>
-            <button class="window-button minimize"></button>
-            <button class="window-button maximize"></button>
-
-        </div>
-
-        <div class="window-title">
-            Notes
-        </div>
-
-    </div>
-
-
-    <div class="notes-layout">
-
-        <!-- SIDEBAR -->
-
-        <aside class="notes-sidebar">
-
-            <div class="notes-sidebar-title">
-                Notes
-            </div>
-
-            <button class="note-category active">
-                ✦ All Notes
-            </button>
-
-            <button class="note-category">
-                💡 Ideas
-            </button>
-
-            <button class="note-category">
-                🎥 Content
-            </button>
-
-            <button class="note-category">
-                ♡ Personal
-            </button>
-
-            <button class="note-category">
-                ✈ Travel
-            </button>
-
-        </aside>
-
-
-        <!-- NOTES LIST -->
-
-        <div class="notes-list">
-
-            <div class="note-preview active">
-
-                <strong>
-                    content ideas
-                </strong>
-
-                <span>
-                    Seoul vlog + night stream...
-                </span>
-
-                <small>
-                    Today
-                </small>
-
-            </div>
-
-
-            <div class="note-preview">
-
-                <strong>
-                    things to remember
-                </strong>
-
-                <span>
-                    don't forget the...
-                </span>
-
-                <small>
-                    Yesterday
-                </small>
-
-            </div>
-
-
-            <div class="note-preview">
-
-                <strong>
-                    stream ideas
-                </strong>
-
-                <span>
-                    horror games / just chatting...
-                </span>
-
-                <small>
-                    Nov 18
-                </small>
-
-            </div>
-
-
-            <div class="note-preview">
-
-                <strong>
-                    ✈ Seoul
-                </strong>
-
-                <span>
-                    places I want to visit...
-                </span>
-
-                <small>
-                    Nov 12
-                </small>
-
-            </div>
-
-        </div>
-
-
-        <!-- NOTE CONTENT -->
-
-        <article class="note-editor">
-
-            <div class="note-date">
-                November 22, 2026
-            </div>
-
-            <h2>
-                content ideas
-            </h2>
-
-            <p>
-                things I want to film soon:
-            </p>
-
-            <ul>
-
-                <li>
-                    late night Seoul vlog
-                </li>
-
-                <li>
-                    trying Korean convenience store food
-                </li>
-
-                <li>
-                    reacting to my old videos
-                </li>
-
-                <li>
-                    24 hours without social media
-                </li>
-
-            </ul>
-
-
-            <p class="note-private">
-
-                ★ maybe don't post everything.
-
-            </p>
-
-        </article>
-
-    </div>
-
-</div>
-
-
-
-<!-- =====================================
-     CALENDAR
-====================================== -->
-
-<div
-    class="window app-window"
-    id="calendar"
-    data-app="calendar"
-    style="left: 35%; top: 12%; display:none;"
->
-
-    <div class="window-header">
-
-        <div class="window-buttons">
-
-            <button class="window-button close"></button>
-            <button class="window-button minimize"></button>
-            <button class="window-button maximize"></button>
-
-        </div>
-
-        <div class="window-title">
-            Calendar
-        </div>
-
-    </div>
-
-
-    <div class="calendar-container">
-
-        <div class="calendar-top">
-
-            <div>
-
-                <h2>
-                    November 2026
-                </h2>
-
-                <span>
-                    Hisae's schedule
-                </span>
-
-            </div>
-
-            <div class="calendar-navigation">
-
-                <button>‹</button>
-                <button>›</button>
-
-            </div>
-
-        </div>
-
-
-        <div class="calendar-weekdays">
-
-            <span>MON</span>
-            <span>TUE</span>
-            <span>WED</span>
-            <span>THU</span>
-            <span>FRI</span>
-            <span>SAT</span>
-            <span>SUN</span>
-
-        </div>
-
-
-        <div class="calendar-grid">
-
-            <div class="calendar-day muted">26</div>
-            <div class="calendar-day muted">27</div>
-            <div class="calendar-day muted">28</div>
-            <div class="calendar-day muted">29</div>
-            <div class="calendar-day muted">30</div>
-            <div class="calendar-day muted">31</div>
-
-
-            <div class="calendar-day">
-                1
-            </div>
-
-            <div class="calendar-day">
-                2
-            </div>
-
-            <div class="calendar-day">
-                3
-            </div>
-
-            <div class="calendar-day">
-                4
-            </div>
-
-            <div class="calendar-day">
-                5
-            </div>
-
-            <div class="calendar-day">
-                6
-            </div>
-
-            <div class="calendar-day">
-                7
-            </div>
-
-            <div class="calendar-day">
-                8
-            </div>
-
-            <div class="calendar-day">
-                9
-            </div>
-
-            <div class="calendar-day">
-                10
-            </div>
-
-            <div class="calendar-day">
-                11
-            </div>
-
-            <div class="calendar-day">
-                12
-            </div>
-
-            <div class="calendar-day">
-                13
-            </div>
-
-            <div class="calendar-day">
-                14
-            </div>
-
-            <div class="calendar-day">
-                15
-            </div>
-
-            <div class="calendar-day">
-                16
-            </div>
-
-            <div class="calendar-day">
-                17
-            </div>
-
-            <div class="calendar-day">
-                18
-            </div>
-
-            <div class="calendar-day">
-                19
-            </div>
-
-            <div class="calendar-day">
-                20
-            </div>
-
-            <div class="calendar-day">
-                21
-            </div>
-
-
-            <!-- EVENT -->
-
-            <div
-                class="calendar-day today"
-                data-event="
-                    20:00 — Twitch Stream
-                    Horror Game Night
-                "
+            <button
+                class="dock-item"
+                data-open="finder"
+                title="Finder"
             >
-
-                22
-
-                <span class="event-dot"></span>
-
-            </div>
-
-
-            <div class="calendar-day">
-
-                23
-
-                <span class="event-bar">
-                    BRAND CALL
-                </span>
-
-            </div>
-
-
-            <div class="calendar-day">
-
-                24
-
-                <span class="event-bar stream">
-                    STREAM · 20:00
-                </span>
-
-            </div>
-
-
-            <div class="calendar-day">
-
-                25
-
-                <span class="event-bar">
-                    SHOOT
-                </span>
-
-            </div>
-
-
-            <div class="calendar-day">
-
-                26
-
-                <span class="event-bar">
-                    EDITING
-                </span>
-
-            </div>
-
-
-            <div class="calendar-day">
-
-                27
-
-                <span class="event-bar stream">
-                    TWITCH
-                </span>
-
-            </div>
-
-
-            <div class="calendar-day">
-                28
-            </div>
-
-
-            <div class="calendar-day">
-                29
-            </div>
-
-
-            <div class="calendar-day">
-                30
-            </div>
-
-        </div>
-
-
-        <div class="calendar-event-panel">
-
-            <span>
-                NEXT EVENT
-            </span>
-
-            <strong>
-                🎮 Twitch Stream
-            </strong>
-
-            <p>
-                Tonight · 20:00
-            </p>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-
-    <!-- =====================================
-         DOCK
-    ====================================== -->
-
-    <nav class="dock">
-
-
-        <div
-            class="dock-item"
-            data-app="finder"
-        >
-
-            <span>
                 📁
-            </span>
-
-            <small>
-                Finder
-            </small>
-
-        </div>
+            </button>
 
 
-
-        <div
-            class="dock-item"
-            data-app="photos"
-        >
-
-            <span>
-                📸
-            </span>
-
-            <small>
-                Photos
-            </small>
-
-        </div>
+            <button
+                class="dock-item"
+                data-open="calendar"
+                title="Calendar"
+            >
+                📅
+            </button>
 
 
-
-        <div
-            class="dock-item"
-            data-app="messages"
-        >
-
-            <span>
-                💬
-            </span>
-
-            <small>
-                Messages
-            </small>
-
-        </div>
+            <button
+                class="dock-item"
+                data-open="notes"
+                title="Notes"
+            >
+                📝
+            </button>
 
 
-
-        <div
-            class="dock-item"
-            data-app="mail"
-        >
-
-            <span>
-                ✉️
-            </span>
-
-            <small>
-                Mail
-            </small>
-
-        </div>
-
-        <div
-    class="dock-item"
-    data-app="notes"
->
-
-    <span>📝</span>
-
-        <small>
-            Notes
-        </small>
-
-    </div>
+            <button
+                class="dock-item"
+                data-open="gallery"
+                title="Gallery"
+            >
+                🖼️
+            </button>
 
 
-    <div
-        class="dock-item"
-        data-app="calendar"
-    >
-
-        <span>🗓️</span>
-
-        <small>
-            Calendar
-        </small>
-
-    </div>
+        </nav>
 
 
-
-        <div class="dock-separator"></div>
-
+    </main>
 
 
-        <div class="dock-item">
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
 
-            <span>
-                🗑️
-            </span>
+    <script
+        type="module"
+        src="./js/main.js"
+    ></script>
 
-            <small>
-                Trash
-            </small>
-
-        </div>
-
-
-    </nav>
-
-    <!-- QUICK LOOK -->
-<div
-    class="window quick-look-window"
-    id="quickLook"
-    style="left: 50%; top: 50%; transform: translate(-50%, -50%); display: none;"
->
-    <div class="window-header">
-        <div class="window-buttons">
-            <button class="window-button close" id="quickLookClose"></button>
-            <button class="window-button minimize"></button>
-            <button class="window-button maximize"></button>
-        </div>
-
-        <div class="window-title" id="quickLookTitle">
-            Quick Look
-        </div>
-
-        <div class="quick-look-header-spacer"></div>
-    </div>
-
-    <div class="quick-look-content" id="quickLookContent">
-        <!-- Le contenu sera généré par JavaScript -->
-    </div>
-</div>
-
-
-</main>
-
-<script src="js/apps/finder.js"></script>
-<script src="js/main.js"></script>
 
 </body>
 

@@ -1,0 +1,273 @@
+/* ========================================
+   HISAE DESKTOP
+   WINDOWS
+======================================== */
+
+
+/* ========================================
+   WINDOW
+======================================== */
+
+.window {
+
+    position: absolute;
+
+    display: none;
+
+    width: 650px;
+    height: 450px;
+
+    overflow: hidden;
+
+    border-radius: 14px;
+
+    background:
+        rgba(58, 14, 30, 0.88);
+
+    border:
+        1px solid
+        rgba(245, 233, 237, 0.14);
+
+    box-shadow:
+        0 25px 70px
+        rgba(20, 5, 12, 0.55),
+
+        0 5px 20px
+        rgba(58, 14, 30, 0.35);
+
+    color:
+        #F5E9ED;
+
+    backdrop-filter:
+        blur(28px);
+
+    -webkit-backdrop-filter:
+        blur(28px);
+
+}
+
+
+/* ========================================
+   WINDOW HEADER
+======================================== */
+
+.window-header {
+
+    position: relative;
+
+    width: 100%;
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+        rgba(142, 45, 59, 0.18);
+
+    border-bottom:
+        1px solid
+        rgba(245, 233, 237, 0.09);
+
+    cursor: default;
+
+    user-select: none;
+
+}
+
+
+/* ========================================
+   WINDOW TITLE
+======================================== */
+
+.window-title {
+
+    color:
+        #E7C7CF;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    letter-spacing:
+        0.01em;
+
+}
+
+
+/* ========================================
+   WINDOW BUTTONS
+======================================== */
+
+.window-buttons {
+
+    position: absolute;
+
+    left: 13px;
+
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+}
+
+
+/* ========================================
+   TRAFFIC LIGHTS
+======================================== */
+
+.window-button {
+
+    width: 12px;
+    height: 12px;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    transition:
+        filter 0.15s ease,
+        transform 0.15s ease;
+
+}
+
+
+.window-button:hover {
+
+    filter:
+        brightness(1.2);
+
+    transform:
+        scale(1.08);
+
+}
+
+
+/* CLOSE */
+
+.window-button.close {
+
+    background:
+        #A07A80;
+
+}
+
+
+/* MINIMIZE */
+
+.window-button.minimize {
+
+    background:
+        #E7C7CF;
+
+}
+
+
+/* MAXIMIZE */
+
+.window-button.maximize {
+
+    background:
+        #F5E9ED;
+
+}
+
+
+/* ========================================
+   WINDOW CONTENT
+======================================== */
+
+.window-content {
+
+    width: 100%;
+    height: calc(100% - 38px);
+
+    overflow: auto;
+
+    color:
+        #F5E9ED;
+
+}
+
+
+/* ========================================
+   MAXIMIZED
+======================================== */
+
+.window.maximized {
+
+    top: 32px !important;
+    left: 0 !important;
+
+    width: 100% !important;
+    height: calc(100vh - 32px) !important;
+
+    border-radius: 0;
+
+}
+
+
+/* ========================================
+   FOCUS / ACTIVE WINDOW
+======================================== */
+
+.window {
+
+    transition:
+        box-shadow 0.2s ease;
+
+}
+
+
+.window:focus-within {
+
+    box-shadow:
+        0 25px 70px
+        rgba(20, 5, 12, 0.6),
+
+        0 0 0 1px
+        rgba(231, 199, 207, 0.06);
+
+}
+
+
+/* ========================================
+   BUTTON RESET
+======================================== */
+
+button {
+
+    font-family: inherit;
+
+}
+
+
+/* ========================================
+   TEXT SELECTION
+======================================== */
+
+::selection {
+
+    background:
+        var(--cranberry-silk);
+
+    color:
+        var(--porcelain-pink);
+
+}
+
+.event-panel button {
+    font-family: inherit;
+}
