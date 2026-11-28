@@ -15,7 +15,7 @@ const events = [
         time: "20:00 — 22:30",
         type: "stream",
         description: "Just Chatting + gaming",
-        location: "Twitch · @hisaekitagawa"
+        location: "Twitch · @offlinelove"
     },
 
     {
@@ -51,7 +51,7 @@ const events = [
         time: "21:00 — 23:00",
         type: "stream",
         description: "Late night stream ♡",
-        location: "Twitch · @hisaekitagawa"
+        location: "Twitch · @offlinelove"
     },
 
     {
