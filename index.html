@@ -106,6 +106,19 @@
 
             </button>
 
+            <button
+                class="desktop-icon"
+                data-open="messages"
+            >
+                <div class="icon-image">
+                    💬
+                </div>
+
+                <span>
+                    Messages
+                </span>
+            </button>
+
 
             <button
                 class="desktop-icon"
@@ -250,7 +263,136 @@
 
         </section>
 
+                <!-- ================= IMESSAGE ================= -->    
 
+        <section
+            class="window messages-window"
+            id="messages"
+            data-app="messages"
+            style="left: 15%; top: 12%;"
+        >
+
+            <div class="window-header">
+
+                <div class="window-buttons">
+
+                    <button
+                        class="window-button close"
+                        aria-label="Close"
+                    ></button>
+
+                    <button
+                        class="window-button minimize"
+                        aria-label="Minimize"
+                    ></button>
+
+                    <button
+                        class="window-button maximize"
+                        aria-label="Maximize"
+                    ></button>
+
+                </div>
+
+                <div class="window-title">
+                    Messages
+                </div>
+
+            </div>
+
+
+            <div class="messages-app">
+
+                <!-- SIDEBAR -->
+
+                <aside class="messages-sidebar">
+
+                    <div class="messages-sidebar-header">
+                        <span>Messages</span>
+                    </div>
+
+
+                    <div
+                        class="messages-list"
+                        id="messages-list"
+                    ></div>
+
+                </aside>
+
+
+                <!-- CONVERSATION -->
+
+                <main class="messages-conversation">
+
+                    <header class="messages-conversation-header">
+
+                        <div
+                            class="messages-contact-avatar"
+                            id="messages-contact-avatar"
+                        >
+                            ♡
+                        </div>
+
+                        <div>
+
+                            <h2
+                                id="messages-contact-name"
+                            >
+                                Select a conversation
+                            </h2>
+
+                            <span
+                                id="messages-contact-status"
+                            >
+                                Messages
+                            </span>
+
+                        </div>
+
+                    </header>
+
+
+                    <!-- MESSAGES -->
+
+                    <div
+                        class="messages-chat"
+                        id="messages-chat"
+                    >
+
+                        <div class="messages-empty">
+                            Select a conversation
+                        </div>
+
+                    </div>
+
+
+                    <!-- INPUT -->
+
+                    <form
+                        class="messages-input-area"
+                        id="messages-form"
+                    >
+
+                        <input
+                            type="text"
+                            id="messages-input"
+                            placeholder="Write a message..."
+                            autocomplete="off"
+                        >
+
+                        <button
+                            type="submit"
+                            aria-label="Send message"
+                        >
+                            ➤
+                        </button>
+
+                    </form>
+
+                </main>
+
+            </div>
+
+        </section>
 
         <!-- ================= CALENDAR ================= -->
 
@@ -383,120 +525,321 @@
 
         <!-- ================= NOTES ================= -->
 
-        <section
-            class="window"
-            id="notes"
-            data-app="notes"
-        >
+    <section
+        class="window notes-window"
+        id="notes"
+        data-app="notes"
+        style="left: 20%; top: 15%;"
+    >
 
-            <div class="window-header">
+        <div class="window-header">
 
-                <div class="window-buttons">
+            <div class="window-buttons">
 
-                    <button
-                        class="window-button close"
-                    ></button>
+                <button
+                    class="window-button close"
+                    aria-label="Close"
+                ></button>
 
-                    <button
-                        class="window-button minimize"
-                    ></button>
+                <button
+                    class="window-button minimize"
+                    aria-label="Minimize"
+                ></button>
 
-                    <button
-                        class="window-button maximize"
-                    ></button>
-
-                </div>
-
-                <div class="window-title">
-                    Notes
-                </div>
+                <button
+                    class="window-button maximize"
+                    aria-label="Maximize"
+                ></button>
 
             </div>
 
+            <div class="window-title">
+                Notes
+            </div>
 
-            <div class="window-content notes-content">
+        </div>
 
-                <input
-                    type="text"
-                    id="note-title"
-                    placeholder="Note title..."
+
+        <div class="notes-app">
+
+
+            <!-- SIDEBAR -->
+
+            <aside class="notes-sidebar">
+
+                <div class="notes-sidebar-header">
+
+                    <span>Notes</span>
+
+                </div>
+
+
+                <div
+                    class="notes-list"
+                    id="notes-list"
                 >
-
-
-                <textarea
-                    id="note-text"
-                    placeholder="Write something..."
-                ></textarea>
-
-
-                <div class="notes-status">
-                    Saved automatically
+                    <!-- Notes generated by JS -->
                 </div>
 
-            </div>
+            </aside>
 
-        </section>
+
+            <!-- EDITOR -->
+
+        <main class="notes-editor">
+
+            <input
+                type="text"
+                id="note-title"
+                class="note-title"
+                placeholder="Note title..."
+                readonly
+            >
+
+            <textarea
+                id="note-text"
+                class="note-text"
+                placeholder="Start writing..."
+                readonly
+            ></textarea>
+
+        </main>
+
+        </div>
+
+    </section>
 
 
 
         <!-- ================= GALLERY ================= -->
 
-        <section
-            class="window"
-            id="gallery"
-            data-app="gallery"
-        >
+            <section
+        class="window gallery-window"
+        id="gallery"
+        data-app="gallery"
+        style="left: 25%; top: 12%;"
+    >
 
-            <div class="window-header">
+        <div class="window-header">
 
-                <div class="window-buttons">
+            <div class="window-buttons">
 
-                    <button
-                        class="window-button close"
-                    ></button>
+                <button
+                    class="window-button close"
+                    aria-label="Close"
+                ></button>
 
-                    <button
-                        class="window-button minimize"
-                    ></button>
+                <button
+                    class="window-button minimize"
+                    aria-label="Minimize"
+                ></button>
 
-                    <button
-                        class="window-button maximize"
-                    ></button>
+                <button
+                    class="window-button maximize"
+                    aria-label="Maximize"
+                ></button>
+
+            </div>
+
+            <div class="window-title">
+                Gallery
+            </div>
+
+        </div>
+
+
+        <div class="gallery-app">
+
+            <!-- SIDEBAR -->
+
+            <aside class="gallery-sidebar">
+
+                <div class="gallery-sidebar-title">
+                    Albums
+                </div>
+
+                <button
+                    class="gallery-album active"
+                    data-album="all"
+                >
+                    <span>♡</span>
+                    All Photos
+                </button>
+
+                <button
+                    class="gallery-album"
+                    data-album="favorites"
+                >
+                    <span>♡</span>
+                    Favorites
+                </button>
+
+                <button
+                    class="gallery-album"
+                    data-album="screenshots"
+                >
+                    <span>▣</span>
+                    Screenshots
+                </button>
+
+                <button
+                    class="gallery-album"
+                    data-album="photos"
+                >
+                    <span>▧</span>
+                    Photos
+                </button>
+
+        <div class="gallery-sidebar-title">
+            Other
+        </div>
+
+                <button
+                    class="gallery-album"
+                    data-album="hidden"
+                >
+                    <span>◌</span>
+                    Hidden
+                </button>
+                <button
+                    class="gallery-album"
+                    data-album="deleted"
+                >
+                    <span>⌫</span>
+                    Recently Deleted
+                </button>
+
+            </aside>
+
+
+            <!-- MAIN -->
+
+            <main class="gallery-main">
+
+                <div class="gallery-toolbar">
+
+                    <div>
+                        <h2 id="gallery-title">
+                            All Photos
+                        </h2>
+
+                        <span
+                            id="gallery-count"
+                            class="gallery-count"
+                        >
+                            0 photos
+                        </span>
+                    </div>
 
                 </div>
 
-                <div class="window-title">
-                    Gallery
+
+                <div
+                    class="gallery-grid"
+                    id="gallery-grid"
+                >
+                    <!-- Photos generated by JS -->
+                </div>
+
+            </main>
+
+
+            <!-- LIGHTBOX -->
+
+        <div class="gallery-lightbox" id="gallery-lightbox">
+
+            <button
+                class="gallery-lightbox-close"
+                id="gallery-lightbox-close"
+                aria-label="Close"
+            >
+                ×
+            </button>
+
+            <button
+                class="gallery-lightbox-nav previous"
+                id="gallery-previous"
+                aria-label="Previous photo"
+            >
+                ‹
+            </button>
+
+            <img
+                id="gallery-preview"
+                src=""
+                alt=""
+            >
+
+            <button
+                class="gallery-lightbox-nav next"
+                id="gallery-next"
+                aria-label="Next photo"
+            >
+                ›
+            </button>
+
+            <div
+                class="gallery-preview-name"
+                id="gallery-preview-name"
+            ></div>
+
+        </div>
+
+        <!--- PASSWORDS ---->
+
+        <div class="gallery-password-overlay" id="gallery-password-overlay">
+
+            <div class="gallery-password-box">
+
+                <div class="gallery-password-icon">
+                    🔒
+                </div>
+
+                <h3>Private Photos</h3>
+
+                <p>
+                    Enter your password to continue.
+                </p>
+
+                <input
+                    type="password"
+                    id="gallery-password"
+                    placeholder="Password"
+                    autocomplete="off"
+                >
+
+                <div
+                    class="gallery-password-error"
+                    id="gallery-password-error"
+                >
+                    Incorrect password.
+                </div>
+
+                <div class="gallery-password-actions">
+
+                    <button
+                        type="button"
+                        id="gallery-password-cancel"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="button"
+                        id="gallery-password-submit"
+                    >
+                        Unlock
+                    </button>
+
                 </div>
 
             </div>
 
+        </div>
 
-            <div class="window-content gallery-content">
+        </div>
 
-                <div class="gallery-grid">
-
-                    <div class="gallery-placeholder">
-                        Photo 01
-                    </div>
-
-                    <div class="gallery-placeholder">
-                        Photo 02
-                    </div>
-
-                    <div class="gallery-placeholder">
-                        Photo 03
-                    </div>
-
-                    <div class="gallery-placeholder">
-                        Photo 04
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
+    </section>
 
 
 
@@ -513,6 +856,14 @@
                 title="Finder"
             >
                 📁
+            </button>
+
+            <button
+                class="dock-item"
+                data-open="messages"
+                title="Messages"
+            >
+                💬
             </button>
 
 
