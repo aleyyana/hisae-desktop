@@ -1366,6 +1366,313 @@
 
     </section>
 
+    <section
+    class="window netflix-window"
+    id="netflix"
+    data-app="netflix"
+    style="left: 8%; top: 7%;"
+>
+
+    <div class="window-header">
+
+        <div class="window-buttons">
+            <button class="window-button close" aria-label="Close"></button>
+            <button class="window-button minimize" aria-label="Minimize"></button>
+            <button class="window-button maximize" aria-label="Maximize"></button>
+        </div>
+
+        <div class="window-title">
+            Netflix
+        </div>
+
+    </div>
+
+
+    <div class="netflix-app" id="netflix-app">
+
+        <!-- NAVBAR -->
+
+        <header class="netflix-navbar">
+
+            <div class="netflix-logo">
+                N
+            </div>
+
+            <nav class="netflix-nav">
+
+                <button class="active" data-netflix-view="home">
+                    Home
+                </button>
+
+                <button data-netflix-view="series">
+                    Series
+                </button>
+
+                <button data-netflix-view="movies">
+                    Movies
+                </button>
+
+                <button data-netflix-view="my-list">
+                    My List
+                </button>
+
+            </nav>
+
+            <div class="netflix-profile">
+
+                <span class="netflix-profile-name">
+                    Hisae
+                </span>
+
+                <div class="netflix-profile-avatar">
+                    H
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- HOME -->
+
+        <main
+            class="netflix-content"
+            id="netflix-home"
+        >
+
+            <!-- HERO -->
+
+            <section class="netflix-hero">
+
+                <div class="netflix-hero-content">
+
+                    <span class="netflix-hero-label">
+                        Hisae's #1 pick
+                    </span>
+
+                    <h1>
+                        After Midnight
+                    </h1>
+
+                    <div class="netflix-hero-meta">
+                        <span>2026</span>
+                        <span>16+</span>
+                        <span>1h 52m</span>
+                        <span>Drama</span>
+                    </div>
+
+                    <p>
+                        Some nights are meant to be remembered.
+                        Some are better forgotten.
+                    </p>
+
+                    <div class="netflix-hero-actions">
+
+                        <button
+                            class="netflix-play-button"
+                            data-play="after-midnight"
+                        >
+                            ▶ Play
+                        </button>
+
+                        <button
+                            class="netflix-info-button"
+                            data-info="after-midnight"
+                        >
+                            ⓘ More Info
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CONTINUE WATCHING -->
+
+            <section class="netflix-row">
+
+                <div class="netflix-row-header">
+                    <h2>
+                        Continue Watching
+                    </h2>
+                </div>
+
+                <div
+                    class="netflix-cards"
+                    id="netflix-continue"
+                >
+                </div>
+
+            </section>
+
+
+            <!-- MY LIST -->
+
+            <section class="netflix-row">
+
+                <div class="netflix-row-header">
+                    <h2>
+                        My List
+                    </h2>
+                </div>
+
+                <div
+                    class="netflix-cards"
+                    id="netflix-list"
+                >
+                </div>
+
+            </section>
+
+
+            <!-- RECOMMENDED -->
+
+            <section class="netflix-row">
+
+                <div class="netflix-row-header">
+                    <h2>
+                        Because you watched late night dramas
+                    </h2>
+                </div>
+
+                <div
+                    class="netflix-cards"
+                    id="netflix-recommended"
+                >
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- DETAILS -->
+
+        <div
+            class="netflix-overlay"
+            id="netflix-details"
+        >
+
+            <div class="netflix-details-card">
+
+                <button
+                    class="netflix-overlay-close"
+                    id="netflix-details-close"
+                >
+                    ×
+                </button>
+
+                <div
+                    class="netflix-details-image"
+                    id="netflix-details-image"
+                >
+                </div>
+
+                <div class="netflix-details-content">
+
+                    <span
+                        class="netflix-details-type"
+                        id="netflix-details-type"
+                    >
+                        MOVIE
+                    </span>
+
+                    <h2 id="netflix-details-title">
+                        Title
+                    </h2>
+
+                    <div
+                        class="netflix-details-meta"
+                        id="netflix-details-meta"
+                    >
+                    </div>
+
+                    <p id="netflix-details-description">
+                    </p>
+
+                    <div class="netflix-details-actions">
+
+                        <button
+                            class="netflix-play-button"
+                            id="netflix-details-play"
+                        >
+                            ▶ Play
+                        </button>
+
+                        <button
+                            class="netflix-list-button"
+                            id="netflix-details-list"
+                        >
+                            + My List
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PLAYER -->
+
+        <div
+            class="netflix-player"
+            id="netflix-player"
+        >
+
+            <div class="netflix-player-screen">
+
+                <button
+                    class="netflix-player-back"
+                    id="netflix-player-back"
+                >
+                    ‹ Back
+                </button>
+
+                <div class="netflix-player-center">
+
+                    <div class="netflix-player-spinner">
+                        ▶
+                    </div>
+
+                    <h2 id="netflix-player-title">
+                        After Midnight
+                    </h2>
+
+                    <p>
+                        Now playing
+                    </p>
+
+                </div>
+
+                <div class="netflix-player-controls">
+
+                    <button>
+                        ▶
+                    </button>
+
+                    <div class="netflix-progress">
+                        <span></span>
+                    </div>
+
+                    <span>
+                        12:43 / 1:52:00
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
 
 
         <!-- =================================================
@@ -1432,6 +1739,14 @@
                 title="Gallery"
             >
                 🖼️
+            </button>
+
+            <button
+                class="dock-item"
+                data-open="netflix"
+                title="Netflix"
+            >
+                🎬
             </button>
 
 

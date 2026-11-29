@@ -7,6 +7,7 @@ import { initGallery } from "./apps/gallery.js";
 import { initMessages } from "./apps/messages.js";
 import { initDiscord } from "./apps/discord.js";
 import { initSafari } from "./apps/safari.js";
+import { initNetflix } from "./apps/netlfix.js";
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -19,5 +20,6 @@ document.addEventListener("DOMContentLoaded", () => {
     initMessages();
     initDiscord();
     initSafari();
+    initNetflix();
 
 });
