@@ -291,9 +291,10 @@ button {
 }
 
 .calendar-window {
-    width: 700px;
-    height: 480px;
-
+    width: 520px;
+    height: 430px;
+    display: flex;
+    flex-direction: column;
 }
 
 /* ========================================
@@ -316,4 +317,9 @@ button {
     width: 760px;
     height: 520px;
 
+}
+
+.messages-window{
+    width: 760px;
+    height: 420px;
 }

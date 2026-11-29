@@ -430,89 +430,291 @@ body {
 }
 
 
-/* ========================================
-   CALENDAR
-======================================== */
+/* =========================================================
+   CALENDAR WINDOW
+========================================================= */
 
-.calendar-content {
+.calendar-window {
+    width: 520px;
+    height: 430px;
 
-    position: relative;
-
-    padding: 22px;
-
-    color:
-        var(--pale-pink);
-
+    display: flex;
+    flex-direction: column;
 }
 
 
-/* ========================================
-   CALENDAR TOOLBAR
-======================================== */
+/* =========================================================
+   CALENDAR APP
+========================================================= */
 
-.calendar-toolbar {
+.calendar-app {
+    flex: 1;
+    min-height: 0;
 
     display: flex;
+    flex-direction: column;
 
+    background: var(--cherry-black);
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   CALENDAR HEADER
+========================================================= */
+
+.calendar-header {
+    flex-shrink: 0;
+
+    height: 58px;
+
+    display: flex;
     align-items: center;
     justify-content: space-between;
 
-    margin-bottom: 22px;
+    padding: 0 16px;
 
+    border-bottom: 1px solid
+        rgba(228, 183, 199, .10);
+
+    background:
+        rgba(87, 16, 42, .16);
 }
 
 
-.calendar-toolbar h2 {
-
+.calendar-month {
     margin: 0;
 
-    color:
-        var(--pale-pink);
+    color: var(--pale-pink);
 
-    font-size: 20px;
-
+    font-size: 14px;
     font-weight: 600;
 
-    letter-spacing:
-        -0.3px;
-
+    letter-spacing: .01em;
 }
 
 
-.calendar-toolbar button {
+/* =========================================================
+   MONTH NAVIGATION
+========================================================= */
 
-    width: 32px;
-    height: 32px;
+.calendar-navigation {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+
+.calendar-navigation button,
+.calendar-nav-button {
+    width: 28px;
+    height: 28px;
 
     display: flex;
-
     align-items: center;
     justify-content: center;
 
-    border:
-        1px solid
-        rgba(228, 183, 199, 0.14);
+    padding: 0;
 
-    border-radius: 9px;
+    border: 1px solid
+        rgba(228, 183, 199, .10);
+
+    border-radius: 7px;
 
     background:
-        rgba(123, 30, 61, 0.20);
+        rgba(123, 30, 61, .18);
 
-    color:
-        var(--soft-pink);
+    color: var(--soft-pink);
 
-    font-size: 22px;
+    font-family: inherit;
+    font-size: 15px;
 
     cursor: pointer;
 
     transition:
-        background 0.2s ease,
-        transform 0.2s ease;
-
+        background .15s ease,
+        color .15s ease,
+        transform .15s ease;
 }
 
 
-.calendar-toolbar button:hover {
+.calendar-navigation button:hover,
+.calendar-nav-button:hover {
+    background:
+        rgba(123, 30, 61, .40);
+
+    color: var(--pale-pink);
+
+    transform: translateY(-1px);
+}
+
+
+.calendar-navigation button:active,
+.calendar-nav-button:active {
+    transform: scale(.95);
+}
+
+
+/* =========================================================
+   WEEKDAYS
+========================================================= */
+
+.calendar-weekdays {
+    flex-shrink: 0;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(7, minmax(0, 1fr));
+
+    height: 30px;
+
+    border-bottom: 1px solid
+        rgba(228, 183, 199, .08);
+
+    background:
+        rgba(87, 16, 42, .10);
+}
+
+
+.calendar-weekday {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--dusty-pink);
+
+    font-size: 8px;
+    font-weight: 600;
+
+    text-transform: uppercase;
+
+    letter-spacing: .08em;
+}
+
+
+/* =========================================================
+   CALENDAR DAYS GRID
+========================================================= */
+
+#calendar-days {
+    flex: 1;
+    min-height: 0;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(7, minmax(0, 1fr));
+
+    grid-template-rows:
+        repeat(6, minmax(0, 1fr));
+
+    gap: 1px;
+
+    background:
+        rgba(228, 183, 199, .08);
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   EMPTY DAY
+========================================================= */
+
+.calendar-empty {
+    min-width: 0;
+    min-height: 0;
+
+    background:
+        rgba(18, 10, 15, .28);
+}
+
+
+/* =========================================================
+   DAY
+========================================================= */
+
+.calendar-day {
+    position: relative;
+
+    min-width: 0;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+
+    padding: 5px;
+
+    border: none;
+
+    background:
+        rgba(42, 10, 14, .72);
+
+    color: var(--soft-pink);
+
+    font-family: inherit;
+
+    text-align: left;
+
+    overflow: hidden;
+
+    transition:
+        background .15s ease;
+}
+
+
+.calendar-day:hover {
+    background:
+        rgba(87, 16, 42, .38);
+}
+
+
+/* =========================================================
+   DAY NUMBER
+========================================================= */
+
+.calendar-day-number {
+    width: 100%;
+
+    flex-shrink: 0;
+
+    margin-bottom: 3px;
+
+    color: var(--dusty-pink);
+
+    font-size: 10px;
+    font-weight: 500;
+
+    line-height: 1.2;
+}
+
+
+/* =========================================================
+   TODAY
+========================================================= */
+
+.calendar-day.today {
+    background:
+        rgba(123, 30, 61, .22);
+}
+
+
+.calendar-day.today
+.calendar-day-number {
+    width: 20px;
+    height: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 3px;
+
+    border-radius: 50%;
 
     background:
         var(--cranberry);
@@ -520,616 +722,469 @@ body {
     color:
         var(--pale-pink);
 
-    transform:
-        scale(1.05);
-
+    font-weight: 600;
 }
 
 
-/* ========================================
-   WEEK DAYS
-======================================== */
+/* =========================================================
+   SELECTED DAY
+========================================================= */
 
-.calendar-weekdays {
+.calendar-day.selected {
+    background:
+        rgba(123, 30, 61, .32);
 
-    display: grid;
+    box-shadow:
+        inset 0 0 0 1px
+        rgba(184, 75, 106, .45);
+}
 
-    grid-template-columns:
-        repeat(7, 1fr);
 
-    margin-bottom: 8px;
+.calendar-day.selected
+.calendar-day-number {
+    color: var(--pale-pink);
+}
+
+
+/* =========================================================
+   EVENTS INSIDE DAY
+========================================================= */
+
+.calendar-day-events {
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   EVENT
+========================================================= */
+
+.calendar-event {
+    width: 100%;
+    min-width: 0;
+
+    display: block;
+
+    padding: 3px 5px;
+
+    border: none;
+    border-radius: 4px;
+
+    font-family: inherit;
+
+    font-size: 8px;
+    line-height: 1.25;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    transition:
+        filter .15s ease,
+        transform .15s ease;
+}
+
+
+.calendar-event:hover {
+    filter: brightness(1.18);
+
+    transform:
+        translateY(-1px);
+}
+
+
+.calendar-event:active {
+    transform:
+        translateY(0)
+        scale(.98);
+}
+
+
+/* =========================================================
+   EVENT TIME
+========================================================= */
+
+.calendar-event .event-time {
+    display: inline;
+
+    margin-right: 3px;
+
+    font-size: 7px;
+
+    opacity: .70;
+}
+
+
+/* =========================================================
+   EVENT TITLE
+========================================================= */
+
+.calendar-event .event-title {
+    display: inline;
+
+    font-size: 8px;
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   EVENT TYPES
+========================================================= */
+
+/* TWITCH */
+
+.calendar-event.twitch {
+    background:
+        rgba(184, 75, 106, .38);
 
     color:
-        var(--dusty-pink);
-
-    text-align: center;
-
-    font-size: 11px;
-
-    font-weight: 600;
-
-    letter-spacing:
-        0.08em;
-
-    text-transform: uppercase;
-
+        var(--pale-pink);
 }
 
 
-/* ========================================
-   CALENDAR GRID
-======================================== */
+/* YOUTUBE */
 
-.calendar-days {
+.calendar-event.youtube {
+    background:
+        rgba(123, 30, 61, .42);
 
-    display: grid;
-
-    grid-template-columns:
-        repeat(7, 1fr);
-
-    gap: 5px;
-
+    color:
+        var(--pale-pink);
 }
 
 
-.calendar-day,
-.calendar-empty {
+/* WORK */
 
-    aspect-ratio: 1;
+.calendar-event.work {
+    background:
+        rgba(201, 162, 166, .22);
+
+    color:
+        var(--pale-pink);
+}
+
+
+/* PERSONAL */
+
+.calendar-event.personal {
+    background:
+        rgba(228, 183, 199, .18);
+
+    color:
+        var(--pale-pink);
+}
+
+
+/* =========================================================
+   EVENT DOT
+   (kept for compatibility)
+========================================================= */
+
+.event-dot {
+    width: 5px;
+    height: 5px;
+
+    position: absolute;
+
+    top: 7px;
+    right: 7px;
+
+    border-radius: 50%;
+
+    background:
+        var(--cherry-rose);
+}
+
+
+/* =========================================================
+   EVENT PANEL / OVERLAY
+========================================================= */
+
+#event-panel {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 100;
 
     display: flex;
 
     align-items: center;
     justify-content: center;
 
+    padding: 20px;
+
+    background:
+        rgba(18, 10, 15, .62);
+
+    backdrop-filter:
+        blur(12px);
+
+    -webkit-backdrop-filter:
+        blur(12px);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+        opacity .20s ease,
+        visibility .20s ease;
 }
 
 
-.calendar-day {
+#event-panel.open {
+    opacity: 1;
 
+    visibility: visible;
+
+    pointer-events: auto;
+}
+
+
+/* =========================================================
+   EVENT PANEL BOX
+========================================================= */
+
+.event-panel-content {
     position: relative;
 
+    width: min(320px, 100%);
+
+    padding: 22px;
+
+    border:
+        1px solid
+        rgba(228, 183, 199, .15);
+
+    border-radius: 14px;
+
+    background:
+        rgba(42, 10, 14, .94);
+
+    box-shadow:
+        0 25px 70px
+        rgba(18, 10, 15, .70),
+
+        0 5px 25px
+        rgba(87, 16, 42, .30);
+
+    color:
+        var(--pale-pink);
+}
+
+
+/* =========================================================
+   CLOSE BUTTON
+========================================================= */
+
+#event-panel-close {
+    position: absolute;
+
+    top: 10px;
+    right: 10px;
+
+    width: 24px;
+    height: 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
     border: none;
+    border-radius: 50%;
 
-    border-radius: 10px;
-
-    background: transparent;
+    background:
+        rgba(123, 30, 61, .22);
 
     color:
         var(--soft-pink);
 
     font-family: inherit;
 
-    font-size: 13px;
+    font-size: 16px;
 
     cursor: pointer;
 
     transition:
-        background 0.2s ease,
-        color 0.2s ease,
-        transform 0.15s ease;
-
+        background .15s ease,
+        color .15s ease;
 }
 
 
-.calendar-day:hover {
+#event-panel-close:hover {
+    background:
+        rgba(184, 75, 106, .40);
+
+    color:
+        var(--pale-pink);
+}
+
+
+/* =========================================================
+   PANEL TYPE
+========================================================= */
+
+#event-panel-type {
+    display: inline-flex;
+
+    align-items: center;
+
+    margin-bottom: 8px;
+
+    padding: 4px 8px;
+
+    border-radius: 5px;
 
     background:
-        rgba(123, 30, 61, 0.35);
+        rgba(123, 30, 61, .30);
+
+    color:
+        var(--cherry-rose);
+
+    font-size: 8px;
+    font-weight: 600;
+
+    letter-spacing: .08em;
+}
+
+
+/* =========================================================
+   PANEL TITLE
+========================================================= */
+
+#event-panel-title {
+    margin: 0 30px 10px 0;
 
     color:
         var(--pale-pink);
 
+    font-size: 18px;
+    font-weight: 600;
 }
 
 
-/* ========================================
-   TODAY
-======================================== */
+/* =========================================================
+   PANEL DATE
+========================================================= */
 
-.calendar-day.today {
-
-    background:
-        var(--cranberry);
+#event-panel-date {
+    margin-bottom: 5px;
 
     color:
-        var(--pale-pink);
-
-    font-weight: 700;
-
-    box-shadow:
-        0 3px 12px
-        rgba(87, 16, 42, 0.45);
-
-}
-
-
-/* ========================================
-   SELECTED DAY
-======================================== */
-
-.calendar-day.selected {
-
-    background:
         var(--soft-pink);
 
-    color:
-        var(--cherry-black);
-
-    font-weight: 700;
-
-    box-shadow:
-        0 4px 15px
-        rgba(228, 183, 199, 0.18);
-
+    font-size: 10px;
 }
 
 
-.calendar-day.today.selected {
+/* =========================================================
+   PANEL TIME
+========================================================= */
 
-    background:
-        var(--pale-pink);
+#event-panel-time {
+    margin-bottom: 15px;
 
     color:
-        var(--cherry-black);
+        var(--cherry-rose);
 
+    font-size: 10px;
+    font-weight: 600;
 }
 
 
-/* ========================================
-   EVENT DOT
-======================================== */
+/* =========================================================
+   PANEL DESCRIPTION
+========================================================= */
 
-.calendar-day {
+#event-panel-description {
+    margin: 0 0 12px;
 
-    position: relative;
+    color:
+        var(--dusty-pink);
 
+    font-size: 10px;
+
+    line-height: 1.6;
 }
 
 
-.calendar-day.has-event::after {
+/* =========================================================
+   PANEL LOCATION
+========================================================= */
 
-    content: "";
+#event-panel-location {
+    margin: 0;
 
-    position: absolute;
-
-    bottom: 5px;
-    left: 50%;
-
-    width: 4px;
-    height: 4px;
-
-    transform:
-        translateX(-50%);
-
-    border-radius: 50%;
-
-    background:
+    color:
         var(--soft-pink);
 
+    font-size: 9px;
 }
 
 
-/* ========================================
-   CALENDAR EVENTS
-======================================== */
+/* =========================================================
+   PANEL EVENT COLORS
+========================================================= */
 
-.calendar-events {
+#event-panel.twitch
+.event-panel-content {
+    box-shadow:
+        0 25px 70px
+        rgba(18, 10, 15, .70),
 
-    margin-top: 20px;
-
-    padding-top: 16px;
-
-    border-top:
-        1px solid
-        rgba(228, 183, 199, 0.10);
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 8px;
-
+        0 5px 25px
+        rgba(184, 75, 106, .22);
 }
 
+
+#event-panel.youtube
+.event-panel-content {
+    box-shadow:
+        0 25px 70px
+        rgba(18, 10, 15, .70),
+
+        0 5px 25px
+        rgba(123, 30, 61, .28);
+}
+
+
+/* =========================================================
+   NO EVENTS
+   (compatibility with old HTML)
+========================================================= */
 
 .no-events {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     padding: 12px;
 
     color:
         var(--dusty-pink);
 
-    text-align: center;
-
-    font-size: 12px;
-
-    font-style: italic;
-
-}
-
-
-/* ========================================
-   EVENT CARD
-======================================== */
-
-.calendar-event {
-
-    width: 100%;
-
-    display: grid;
-
-    grid-template-columns:
-        55px 1fr;
-
-    align-items: center;
-
-    padding: 10px 12px;
-
-    border-top: none;
-    border-right: none;
-    border-bottom: none;
-
-    border-radius: 10px;
-
-    background:
-        rgba(42, 10, 14, 0.48);
-
-    border-left:
-        3px solid
-        var(--cranberry);
-
-    color:
-        var(--pale-pink);
-
-    font-family: inherit;
-
-    text-align: left;
-
-    cursor: pointer;
-
-    transition:
-        background 0.2s ease,
-        transform 0.15s ease;
-
-}
-
-
-.calendar-event:hover {
-
-    background:
-        rgba(123, 30, 61, 0.24);
-
-    transform:
-        translateX(2px);
-
-}
-
-
-.event-time {
-
-    color:
-        var(--dusty-pink);
-
-    font-size: 11px;
-
-}
-
-
-.event-title {
-
-    color:
-        var(--soft-pink);
-
-    font-size: 13px;
-
-    font-weight: 500;
-
-}
-
-
-/* ========================================
-   EVENT TYPES
-======================================== */
-
-.calendar-event.stream {
-
-    border-left-color:
-        var(--cranberry);
-
-}
-
-
-.calendar-event.youtube {
-
-    border-left-color:
-        var(--soft-pink);
-
-}
-
-
-.calendar-event.work {
-
-    border-left-color:
-        var(--cherry-rose);
-
-}
-
-
-.calendar-event.personal {
-
-    border-left-color:
-        var(--pale-pink);
-
-}
-
-
-/* ========================================
-   EVENT DETAIL PANEL
-======================================== */
-
-.event-panel {
-
-    position: absolute;
-
-    top: 60px;
-    right: 20px;
-
-    width: 260px;
-
-    padding: 22px;
-
-    border-radius: 16px;
-
-    background:
-        rgba(18, 10, 15, 0.97);
-
-    border:
-        1px solid
-        rgba(228, 183, 199, 0.16);
-
-    box-shadow:
-        0 20px 50px
-        rgba(18, 10, 15, 0.65);
-
-    backdrop-filter:
-        blur(25px);
-
-    -webkit-backdrop-filter:
-        blur(25px);
-
-    transform:
-        translateX(30px);
-
-    opacity: 0;
-
-    pointer-events: none;
-
-    transition:
-        opacity 0.25s ease,
-        transform 0.25s ease;
-
-    z-index: 20;
-
-}
-
-
-.event-panel.open {
-
-    opacity: 1;
-
-    transform:
-        translateX(0);
-
-    pointer-events: auto;
-
-}
-
-
-/* ========================================
-   EVENT PANEL CLOSE
-======================================== */
-
-.event-panel-close {
-
-    position: absolute;
-
-    top: 12px;
-    right: 12px;
-
-    width: 25px;
-    height: 25px;
-
-    border: none;
-
-    border-radius: 50%;
-
-    background:
-        rgba(228, 183, 199, 0.08);
-
-    color:
-        var(--dusty-pink);
-
-    font-size: 18px;
-
-    line-height: 1;
-
-    cursor: pointer;
-
-    transition:
-        background 0.15s ease,
-        color 0.15s ease;
-
-}
-
-
-.event-panel-close:hover {
-
-    background:
-        var(--cranberry);
-
-    color:
-        var(--pale-pink);
-
-}
-
-
-/* ========================================
-   EVENT PANEL TYPE
-======================================== */
-
-.event-panel-type {
-
-    display: inline-block;
-
-    margin-bottom: 10px;
-
-    padding: 4px 8px;
-
-    border-radius: 6px;
-
-    background:
-        rgba(123, 30, 61, 0.35);
-
-    color:
-        var(--soft-pink);
-
     font-size: 9px;
-
-    font-weight: 700;
-
-    letter-spacing:
-        0.12em;
-
-}
-
-
-/* ========================================
-   EVENT PANEL TITLE
-======================================== */
-
-.event-panel-title {
-
-    margin:
-        0 0 8px;
-
-    padding-right: 20px;
-
-    color:
-        var(--pale-pink);
-
-    font-size: 19px;
-
-    font-weight: 600;
-
-}
-
-
-/* ========================================
-   EVENT PANEL DATE
-======================================== */
-
-.event-panel-date {
-
-    margin-bottom: 4px;
-
-    color:
-        var(--soft-pink);
-
-    font-size: 12px;
-
-}
-
-
-/* ========================================
-   EVENT PANEL TIME
-======================================== */
-
-.event-panel-time {
-
-    margin-bottom: 18px;
-
-    color:
-        var(--dusty-pink);
-
-    font-size: 12px;
-
-}
-
-
-/* ========================================
-   EVENT PANEL DESCRIPTION
-======================================== */
-
-.event-panel-description {
-
-    padding-top: 14px;
-
-    border-top:
-        1px solid
-        rgba(228, 183, 199, 0.10);
-
-    color:
-        var(--soft-pink);
-
-    font-size: 13px;
-
-    line-height: 1.5;
-
-}
-
-
-/* ========================================
-   EVENT PANEL LOCATION
-======================================== */
-
-.event-panel-location {
-
-    margin-top: 14px;
-
-    color:
-        var(--dusty-pink);
-
-    font-size: 11px;
-
-}
-
-
-/* ========================================
-   SCROLLBARS
-======================================== */
-
-::-webkit-scrollbar {
-
-    width: 6px;
-    height: 6px;
-
-}
-
-
-::-webkit-scrollbar-track {
-
-    background:
-        transparent;
-
-}
-
-
-::-webkit-scrollbar-thumb {
-
-    background:
-        var(--dark-cherry);
-
-    border-radius: 10px;
-
-}
-
-
-::-webkit-scrollbar-thumb:hover {
-
-    background:
-        var(--cranberry);
-
 }
 
 
@@ -2179,19 +2234,17 @@ body {
    MESSAGES APP
 ========================================= */
 
-.messages-window {
-    width: 760px;
-    height: 520px;
-}
 
 
 .messages-app {
     width: 100%;
-    height: 100%;
+    height: calc(100% - 38px);
 
     display: flex;
 
     background: var(--cherry-black);
+
+    overflow: hidden;
 }
 
 
@@ -2348,10 +2401,14 @@ body {
 
 .messages-conversation {
     min-width: 0;
+    min-height: 0;
+
     flex: 1;
 
     display: flex;
     flex-direction: column;
+
+    overflow: hidden;
 }
 
 
@@ -2417,6 +2474,8 @@ body {
 
 .messages-chat {
     flex: 1;
+
+    min-height: 0;
 
     display: flex;
     flex-direction: column;
@@ -2505,6 +2564,10 @@ body {
 .messages-input-area {
     height: 52px;
 
+    min-height: 52px;
+
+    box-sizing: border-box;
+
     flex-shrink: 0;
 
     display: flex;
@@ -2518,7 +2581,7 @@ body {
         rgba(228, 183, 199, .10);
 
     background:
-        rgba(87, 16, 42, .12);
+        rgba(87, 16, 42, .20);
 }
 
 
@@ -2588,4 +2651,1344 @@ body {
         var(--dark-cherry);
 
     transform: scale(1.05);
+}
+
+/* =========================================================
+   DISCORD
+   ========================================================= */
+
+.discord-window {
+    width: 950px;
+    height: 600px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* APP */
+
+.discord-app {
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+
+    background: var(--cherry-black);
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   SERVERS
+   ========================================================= */
+
+.discord-servers {
+    width: 62px;
+    flex-shrink: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 12px 0;
+
+    background: rgba(18, 10, 15, .96);
+
+    border-right: 1px solid rgba(228, 183, 199, .08);
+
+    overflow-y: auto;
+}
+
+
+.discord-server {
+    position: relative;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 13px;
+
+    background: rgba(87, 16, 42, .30);
+
+    color: var(--soft-pink);
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        border-radius .18s ease,
+        background .18s ease,
+        color .18s ease,
+        transform .18s ease;
+}
+
+
+.discord-server:hover {
+    border-radius: 11px;
+
+    background: var(--cranberry);
+
+    color: var(--pale-pink);
+
+    transform: translateY(-1px);
+}
+
+
+.discord-server.active {
+    border-radius: 11px;
+
+    background: var(--cranberry);
+
+    color: var(--pale-pink);
+}
+
+
+.discord-server.active::before {
+    content: "";
+
+    position: absolute;
+
+    left: -11px;
+
+    width: 4px;
+    height: 28px;
+
+    border-radius: 0 4px 4px 0;
+
+    background: var(--cherry-rose);
+}
+
+
+.discord-server-divider {
+    width: 30px;
+    height: 1px;
+
+    margin: 2px 0;
+
+    background: rgba(228, 183, 199, .10);
+}
+
+
+.discord-add {
+    background: rgba(123, 30, 61, .18);
+
+    color: var(--cherry-rose);
+
+    font-size: 21px;
+    font-weight: 300;
+}
+
+
+.discord-add:hover {
+    background: var(--cranberry);
+
+    color: var(--pale-pink);
+}
+
+
+/* =========================================================
+   CHANNELS
+   ========================================================= */
+
+.discord-channels {
+    width: 210px;
+    flex-shrink: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    background: rgba(42, 10, 14, .88);
+
+    border-right: 1px solid rgba(228, 183, 199, .08);
+
+    overflow: hidden;
+}
+
+
+/* SERVER HEADER */
+
+.discord-server-header {
+    height: 48px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 14px;
+
+    border-bottom: 1px solid rgba(228, 183, 199, .08);
+
+    color: var(--pale-pink);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+.discord-server-arrow {
+    color: var(--dusty-pink);
+
+    font-size: 12px;
+}
+
+
+/* CHANNEL LIST */
+
+.discord-channel-list {
+    flex: 1;
+
+    padding: 12px 8px;
+
+    overflow-y: auto;
+}
+
+
+.discord-category {
+    display: flex;
+    align-items: center;
+
+    height: 26px;
+
+    padding: 0 6px;
+
+    color: var(--dusty-pink);
+
+    font-size: 8px;
+    font-weight: 600;
+
+    letter-spacing: .08em;
+}
+
+
+.discord-channel {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 7px 8px;
+
+    margin-bottom: 2px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: transparent;
+
+    color: var(--dusty-pink);
+
+    font-family: inherit;
+    font-size: 10px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background .15s ease,
+        color .15s ease;
+}
+
+
+.discord-channel:hover {
+    background: rgba(123, 30, 61, .20);
+
+    color: var(--soft-pink);
+}
+
+
+.discord-channel.active {
+    background: rgba(123, 30, 61, .38);
+
+    color: var(--pale-pink);
+}
+
+
+.channel-icon {
+    width: 15px;
+
+    color: var(--dusty-pink);
+
+    font-size: 14px;
+
+    text-align: center;
+}
+
+
+.discord-channel.active .channel-icon {
+    color: var(--cherry-rose);
+}
+
+
+.discord-channel.voice .channel-icon {
+    font-size: 12px;
+}
+
+
+/* USER PANEL */
+
+.discord-user-panel {
+    height: 52px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 7px 9px;
+
+    border-top: 1px solid rgba(228, 183, 199, .08);
+
+    background: rgba(18, 10, 15, .45);
+}
+
+
+.discord-user-avatar {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--cranberry);
+
+    color: var(--pale-pink);
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+
+.discord-user-info {
+    min-width: 0;
+
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+.discord-user-name {
+    color: var(--pale-pink);
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+
+.discord-user-status {
+    margin-top: 2px;
+
+    color: #A5C99A;
+
+    font-size: 8px;
+}
+
+
+.discord-user-button {
+    width: 26px;
+    height: 26px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: transparent;
+
+    color: var(--dusty-pink);
+
+    font-size: 11px;
+
+    cursor: pointer;
+}
+
+
+.discord-user-button:hover {
+    background: rgba(123, 30, 61, .25);
+
+    color: var(--pale-pink);
+}
+
+
+/* =========================================================
+   CHAT
+   ========================================================= */
+
+.discord-chat {
+    min-width: 0;
+    min-height: 0;
+
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    background:
+        radial-gradient(
+            circle at 50% 30%,
+            rgba(123, 30, 61, .07),
+            transparent 45%
+        ),
+        var(--cherry-black);
+
+    overflow: hidden;
+}
+
+
+/* CHAT HEADER */
+
+.discord-chat-header {
+    height: 48px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 0 16px;
+
+    border-bottom: 1px solid rgba(228, 183, 199, .08);
+
+    background: rgba(42, 10, 14, .50);
+}
+
+
+.discord-chat-title {
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+    color: var(--pale-pink);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+.discord-chat-hash {
+    color: var(--cherry-rose);
+
+    font-size: 18px;
+    font-weight: 300;
+}
+
+
+.discord-chat-topic {
+    padding-left: 10px;
+
+    border-left: 1px solid rgba(228, 183, 199, .12);
+
+    color: var(--dusty-pink);
+
+    font-size: 8px;
+}
+
+
+/* MESSAGES */
+
+.discord-messages {
+    flex: 1;
+
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+
+    padding: 18px;
+
+    overflow-y: auto;
+}
+
+
+.discord-message {
+    display: flex;
+
+    gap: 10px;
+
+    max-width: 90%;
+}
+
+
+.discord-message-avatar {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(123, 30, 61, .38);
+
+    color: var(--soft-pink);
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+
+.discord-message-content {
+    min-width: 0;
+}
+
+
+.discord-message-meta {
+    display: flex;
+    align-items: baseline;
+
+    gap: 7px;
+
+    margin-bottom: 3px;
+}
+
+
+.discord-message-author {
+    color: var(--pale-pink);
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+
+.discord-message-time {
+    color: var(--dusty-pink);
+
+    font-size: 7px;
+}
+
+
+.discord-message-text {
+    color: var(--soft-pink);
+
+    font-size: 10px;
+    line-height: 1.5;
+
+    word-break: break-word;
+}
+
+
+/* INPUT */
+
+.discord-message-form {
+    min-height: 54px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 9px 12px;
+
+    border-top: 1px solid rgba(228, 183, 199, .08);
+
+    background: rgba(42, 10, 14, .45);
+}
+
+
+.discord-message-form input {
+    flex: 1;
+    min-width: 0;
+
+    height: 34px;
+
+    padding: 0 13px;
+
+    border: 1px solid rgba(228, 183, 199, .10);
+    border-radius: 17px;
+
+    outline: none;
+
+    background: rgba(18, 10, 15, .65);
+
+    color: var(--pale-pink);
+
+    font-family: inherit;
+    font-size: 10px;
+}
+
+
+.discord-message-form input::placeholder {
+    color: var(--dusty-pink);
+}
+
+
+.discord-message-form input:focus {
+    border-color: rgba(184, 75, 106, .55);
+}
+
+
+.discord-message-form button {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: var(--cranberry);
+
+    color: var(--pale-pink);
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition:
+        background .15s ease,
+        transform .15s ease;
+}
+
+
+.discord-message-form button:hover {
+    background: var(--dark-cherry);
+
+    transform: scale(1.05);
+}
+
+
+/* =========================================================
+   MEMBERS
+   ========================================================= */
+
+.discord-members {
+    width: 175px;
+    flex-shrink: 0;
+
+    padding: 14px 10px;
+
+    background: rgba(42, 10, 14, .72);
+
+    border-left: 1px solid rgba(228, 183, 199, .08);
+
+    overflow-y: auto;
+}
+
+
+.discord-members-title {
+    margin: 3px 7px 10px;
+
+    color: var(--dusty-pink);
+
+    font-size: 8px;
+    font-weight: 600;
+
+    letter-spacing: .07em;
+}
+
+
+.discord-member {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 6px;
+
+    margin-bottom: 2px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    transition: background .15s ease;
+}
+
+
+.discord-member:hover {
+    background: rgba(123, 30, 61, .18);
+}
+
+
+.discord-member-avatar {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(123, 30, 61, .38);
+
+    color: var(--soft-pink);
+
+    font-size: 9px;
+    font-weight: 600;
+}
+
+
+.discord-member-name {
+    display: block;
+
+    color: var(--soft-pink);
+
+    font-size: 9px;
+    font-weight: 600;
+}
+
+
+.discord-member-status {
+    display: block;
+
+    margin-top: 2px;
+
+    overflow: hidden;
+
+    color: var(--dusty-pink);
+
+    font-size: 7px;
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+
+/* SCROLLBARS */
+
+.discord-app ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+
+.discord-app ::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+
+.discord-app ::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+
+    background: rgba(123, 30, 61, .35);
+}
+
+
+.discord-app ::-webkit-scrollbar-thumb:hover {
+    background: rgba(184, 75, 106, .50);
+}
+
+/* =========================================================
+   SAFARI
+   ========================================================= */
+
+.safari-window {
+    width: 920px;
+    height: 600px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* APP */
+
+.safari-app {
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--pale-pink);
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   TABS
+   ========================================================= */
+
+.safari-tabs {
+    height: 40px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: flex-end;
+
+    gap: 4px;
+
+    padding: 5px 8px 0;
+
+    background: rgba(42, 10, 14, .92);
+
+    overflow-x: auto;
+}
+
+
+.safari-tab {
+    width: 190px;
+    height: 34px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 0 9px;
+
+    border-radius: 8px 8px 0 0;
+
+    background: rgba(87, 16, 42, .24);
+
+    color: var(--dusty-pink);
+
+    font-size: 9px;
+
+    cursor: pointer;
+}
+
+
+.safari-tab.active {
+    background: rgba(228, 183, 199, .14);
+
+    color: var(--pale-pink);
+}
+
+
+.safari-tab-icon {
+    font-size: 10px;
+}
+
+
+.safari-tab-title {
+    flex: 1;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+
+.safari-tab-close {
+    width: 18px;
+    height: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: var(--dusty-pink);
+
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+
+.safari-tab-close:hover {
+    background: rgba(228, 183, 199, .12);
+
+    color: var(--pale-pink);
+}
+
+
+.safari-new-tab {
+    width: 28px;
+    height: 28px;
+
+    margin-bottom: 3px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 6px;
+
+    background: transparent;
+
+    color: var(--dusty-pink);
+
+    font-size: 18px;
+
+    cursor: pointer;
+}
+
+
+.safari-new-tab:hover {
+    background: rgba(123, 30, 61, .25);
+
+    color: var(--pale-pink);
+}
+
+
+/* =========================================================
+   TOOLBAR
+   ========================================================= */
+
+.safari-toolbar {
+    height: 48px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 7px 12px;
+
+    background: rgba(42, 10, 14, .82);
+
+    border-bottom: 1px solid rgba(228, 183, 199, .10);
+}
+
+
+.safari-navigation {
+    display: flex;
+
+    gap: 2px;
+}
+
+
+.safari-nav-button,
+.safari-toolbar-button {
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 7px;
+
+    background: transparent;
+
+    color: var(--soft-pink);
+
+    font-family: inherit;
+    font-size: 17px;
+
+    cursor: pointer;
+
+    transition:
+        background .15s ease,
+        color .15s ease;
+}
+
+
+.safari-nav-button:hover,
+.safari-toolbar-button:hover {
+    background: rgba(123, 30, 61, .28);
+
+    color: var(--pale-pink);
+}
+
+
+.safari-nav-button:disabled {
+    opacity: .3;
+
+    cursor: default;
+}
+
+
+.safari-address-wrapper {
+    flex: 1;
+    min-width: 0;
+
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 10px;
+
+    border: 1px solid rgba(228, 183, 199, .10);
+    border-radius: 8px;
+
+    background: rgba(18, 10, 15, .55);
+}
+
+
+.safari-lock {
+    margin-right: 7px;
+
+    color: var(--cherry-rose);
+
+    font-size: 9px;
+}
+
+
+.safari-address {
+    width: 100%;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: var(--soft-pink);
+
+    font-family: inherit;
+    font-size: 9px;
+
+    text-align: center;
+}
+
+
+.safari-address:focus {
+    text-align: left;
+
+    color: var(--pale-pink);
+}
+
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+.safari-page {
+    flex: 1;
+    min-height: 0;
+
+    overflow-y: auto;
+
+    background: var(--pale-pink);
+
+    color: var(--cherry-black);
+}
+
+
+/* START PAGE */
+
+.safari-start {
+    min-height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 70px 50px;
+}
+
+
+.safari-start-logo {
+    margin-bottom: 8px;
+
+    color: var(--dark-cherry);
+
+    font-size: 34px;
+    font-weight: 600;
+
+    letter-spacing: -.04em;
+}
+
+
+.safari-start-subtitle {
+    margin-bottom: 30px;
+
+    color: var(--cranberry);
+
+    font-size: 10px;
+}
+
+
+.safari-search {
+    width: min(520px, 100%);
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 14px;
+
+    border: 1px solid rgba(87, 16, 42, .15);
+    border-radius: 21px;
+
+    background: rgba(255, 255, 255, .48);
+
+    box-shadow: 0 8px 30px rgba(87, 16, 42, .08);
+}
+
+
+.safari-search-icon {
+    margin-right: 8px;
+
+    color: var(--cranberry);
+}
+
+
+.safari-search input {
+    flex: 1;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: var(--cherry-black);
+
+    font-family: inherit;
+    font-size: 10px;
+}
+
+
+.safari-search input::placeholder {
+    color: var(--dusty-pink);
+}
+
+
+.safari-section-title {
+    width: min(700px, 100%);
+
+    margin: 45px 0 12px;
+
+    color: var(--dark-cherry);
+
+    font-size: 9px;
+    font-weight: 600;
+
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+
+.safari-favorites {
+    width: min(700px, 100%);
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 10px;
+}
+
+
+.safari-favorite {
+    min-height: 72px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 10px;
+
+    border: 1px solid rgba(87, 16, 42, .08);
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, .35);
+
+    color: var(--dark-cherry);
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    transition:
+        transform .15s ease,
+        background .15s ease;
+}
+
+
+.safari-favorite:hover {
+    transform: translateY(-2px);
+
+    background: rgba(255, 255, 255, .65);
+}
+
+
+.safari-favorite-icon {
+    font-size: 17px;
+}
+
+
+.safari-favorite-name {
+    font-size: 8px;
+}
+
+
+/* WEBSITE */
+
+.safari-site {
+    min-height: 100%;
+
+    padding: 40px 55px;
+
+    background: #f8edf0;
+}
+
+
+.safari-site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid rgba(87, 16, 42, .12);
+}
+
+
+.safari-site-logo {
+    color: var(--dark-cherry);
+
+    font-size: 18px;
+    font-weight: 600;
+}
+
+
+.safari-site-nav {
+    display: flex;
+
+    gap: 16px;
+}
+
+
+.safari-site-nav button {
+    border: none;
+
+    background: transparent;
+
+    color: var(--cranberry);
+
+    font-family: inherit;
+    font-size: 8px;
+
+    cursor: pointer;
+}
+
+
+.safari-site-content {
+    max-width: 720px;
+
+    margin: 55px auto;
+}
+
+
+.safari-site-content h1 {
+    margin: 0 0 12px;
+
+    color: var(--cherry-black);
+
+    font-size: 30px;
+    font-weight: 600;
+}
+
+
+.safari-site-content p {
+    max-width: 600px;
+
+    color: #6d4b55;
+
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+
+.safari-site-card {
+    margin-top: 25px;
+
+    padding: 18px;
+
+    border: 1px solid rgba(87, 16, 42, .10);
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, .55);
+}
+
+
+.safari-site-card h3 {
+    margin: 0 0 7px;
+
+    color: var(--dark-cherry);
+
+    font-size: 12px;
+}
+
+
+.safari-site-card p {
+    margin: 0;
+
+    font-size: 9px;
+}
+
+
+/* EMPTY PAGE */
+
+.safari-error {
+    min-height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+
+    text-align: center;
+}
+
+
+.safari-error-icon {
+    margin-bottom: 15px;
+
+    color: var(--cranberry);
+
+    font-size: 28px;
+}
+
+
+.safari-error h2 {
+    margin: 0 0 7px;
+
+    color: var(--dark-cherry);
+
+    font-size: 16px;
+}
+
+
+.safari-error p {
+    margin: 0;
+
+    color: #765762;
+
+    font-size: 9px;
 }

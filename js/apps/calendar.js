@@ -8,70 +8,33 @@ let selectedDate = null;
 ========================= */
 
 const events = [
-
     {
-        date: "2026-11-28",
-        title: "Twitch stream",
-        time: "20:00 — 22:30",
-        type: "stream",
-        description: "Just Chatting + gaming",
-        location: "Twitch · @offlinelove"
+        id: 1,
+        date: "2026-11-06",
+        title: "Twitch Stream",
+        time: "20:00",
+        type: "twitch",
+        description: "Evening stream ♡",
+        location: "Twitch"
     },
-
     {
-        date: "2026-11-29",
-        title: "YouTube video",
-        time: "14:00",
-        type: "youtube",
-        description: "New weekly vlog",
-        location: "YouTube"
-    },
-
-    {
-        date: "2026-12-01",
-        title: "Brand meeting",
-        time: "11:00",
-        type: "work",
-        description: "Campaign planning meeting",
-        location: "Online"
-    },
-
-    {
-        date: "2026-12-03",
-        title: "Photo shoot",
-        time: "15:30",
-        type: "work",
-        description: "New campaign photoshoot",
-        location: "Tokyo Studio"
-    },
-
-    {
-        date: "2026-12-05",
-        title: "Twitch stream",
-        time: "21:00 — 23:00",
-        type: "stream",
-        description: "Late night stream ♡",
-        location: "Twitch · @offlinelove"
-    },
-
-    {
-        date: "2026-12-08",
-        title: "Upload video",
+        id: 2,
+        date: "2026-11-13",
+        title: "YouTube",
         time: "18:00",
         type: "youtube",
-        description: "December vlog",
+        description: "New video.",
         location: "YouTube"
     },
-
     {
-        date: "2026-12-12",
-        title: "Day off ♡",
-        time: "",
-        type: "personal",
-        description: "No work today.",
-        location: "Home"
+        id: 3,
+        date: "2026-11-03",
+        title: "Work",
+        time: "09:00",
+        type: "work",
+        description: "Work day.",
+        location: "Office"
     }
-
 ];
 
 
@@ -82,6 +45,10 @@ export function initCalendar() {
 
     if (!calendar) return;
 
+
+    /* =========================
+       MONTH NAVIGATION
+    ========================= */
 
     const previousButton =
         document.getElementById("previous-month");
@@ -98,6 +65,10 @@ export function initCalendar() {
                 currentDate.getMonth() - 1
             );
 
+            selectedDate = null;
+
+            closeEventPanel();
+
             renderCalendar();
 
         }
@@ -112,33 +83,59 @@ export function initCalendar() {
                 currentDate.getMonth() + 1
             );
 
+            selectedDate = null;
+
+            closeEventPanel();
+
             renderCalendar();
 
         }
     );
 
-    const closeEventPanel =
-    document.getElementById(
-        "event-panel-close"
+
+    /* =========================
+       CLOSE EVENT PANEL
+    ========================= */
+
+    const closeEventButton =
+        document.getElementById(
+            "event-panel-close"
+        );
+
+
+    closeEventButton?.addEventListener(
+        "click",
+        () => {
+
+            closeEventPanel();
+
+        }
     );
 
 
-closeEventPanel?.addEventListener(
-    "click",
-    () => {
+    /* =========================
+       CLOSE WITH ESC
+    ========================= */
 
-        const panel =
-            document.getElementById(
-                "event-panel"
-            );
+    document.addEventListener(
+        "keydown",
+        (event) => {
 
-        panel?.classList.remove(
-            "open"
-        );
+            if (
+                event.key === "Escape"
+            ) {
 
-    }
-);
+                closeEventPanel();
 
+            }
+
+        }
+    );
+
+
+    /* =========================
+       INITIAL RENDER
+    ========================= */
 
     renderCalendar();
 
@@ -169,10 +166,17 @@ function renderCalendar() {
         );
 
 
-    if (!monthTitle || !daysContainer) {
+    if (
+        !monthTitle ||
+        !daysContainer
+    ) {
         return;
     }
 
+
+    /* =========================
+       MONTH TITLE
+    ========================= */
 
     const monthName =
         currentDate.toLocaleString(
@@ -189,6 +193,10 @@ function renderCalendar() {
 
     daysContainer.innerHTML = "";
 
+
+    /* =========================
+       MONTH INFO
+    ========================= */
 
     const firstDay =
         new Date(
@@ -210,22 +218,42 @@ function renderCalendar() {
         new Date();
 
 
+    /*
+        JS :
+        Sunday = 0
+        Monday = 1
+
+        On convertit pour que
+        la semaine commence lundi.
+    */
+
+    let startingDay =
+        firstDay - 1;
+
+
+    if (startingDay < 0) {
+        startingDay = 6;
+    }
+
+
     /* =========================
        EMPTY DAYS
     ========================= */
 
     for (
         let i = 0;
-        i < firstDay;
+        i < startingDay;
         i++
     ) {
 
         const emptyDay =
             document.createElement("div");
 
+
         emptyDay.classList.add(
             "calendar-empty"
         );
+
 
         daysContainer.appendChild(
             emptyDay
@@ -245,7 +273,7 @@ function renderCalendar() {
     ) {
 
         const dayElement =
-            document.createElement("button");
+            document.createElement("div");
 
 
         dayElement.classList.add(
@@ -253,11 +281,31 @@ function renderCalendar() {
         );
 
 
-        dayElement.textContent =
+        /* =========================
+           DATE
+        ========================= */
+
+        const dateNumber =
+            document.createElement("div");
+
+
+        dateNumber.classList.add(
+            "calendar-day-number"
+        );
+
+
+        dateNumber.textContent =
             day;
 
 
-        /* TODAY */
+        dayElement.appendChild(
+            dateNumber
+        );
+
+
+        /* =========================
+           TODAY
+        ========================= */
 
         if (
             day === today.getDate() &&
@@ -272,7 +320,9 @@ function renderCalendar() {
         }
 
 
-        /* SELECTED */
+        /* =========================
+           SELECTED
+        ========================= */
 
         if (
             selectedDate &&
@@ -288,7 +338,9 @@ function renderCalendar() {
         }
 
 
-        /* EVENTS */
+        /* =========================
+           DATE STRING
+        ========================= */
 
         const dateString =
             formatDate(
@@ -297,6 +349,10 @@ function renderCalendar() {
                 day
             );
 
+
+        /* =========================
+           EVENTS
+        ========================= */
 
         const dayEvents =
             events.filter(
@@ -312,25 +368,43 @@ function renderCalendar() {
             );
 
 
-            const eventDot =
-                document.createElement(
-                    "span"
-                );
+            const eventsContainer =
+                document.createElement("div");
 
 
-            eventDot.classList.add(
-                "event-dot"
+            eventsContainer.classList.add(
+                "calendar-day-events"
+            );
+
+
+            dayEvents.forEach(
+                event => {
+
+                    const eventElement =
+                        createEventElement(
+                            event,
+                            dateString
+                        );
+
+
+                    eventsContainer.appendChild(
+                        eventElement
+                    );
+
+                }
             );
 
 
             dayElement.appendChild(
-                eventDot
+                eventsContainer
             );
 
         }
 
 
-        /* CLICK */
+        /* =========================
+           DAY CLICK
+        ========================= */
 
         dayElement.addEventListener(
             "click",
@@ -345,11 +419,6 @@ function renderCalendar() {
 
                 renderCalendar();
 
-
-                showEvents(
-                    dateString
-                );
-
             }
         );
 
@@ -360,100 +429,98 @@ function renderCalendar() {
 
     }
 
-}
+
+    /* =========================
+       NEXT MONTH CELLS
+    ========================= */
+
+    const totalCells =
+        daysContainer.children.length;
 
 
-/* =========================
-   DATE FORMAT
-========================= */
-
-function formatDate(
-    year,
-    month,
-    day
-) {
-
-    const formattedMonth =
-        String(month + 1)
-            .padStart(2, "0");
+    const remainingCells =
+        42 - totalCells;
 
 
-    const formattedDay =
-        String(day)
-            .padStart(2, "0");
+    for (
+        let i = 1;
+        i <= remainingCells;
+        i++
+    ) {
+
+        const emptyDay =
+            document.createElement("div");
 
 
-    return `${year}-${formattedMonth}-${formattedDay}`;
-
-}
-
-
-/* =========================
-   SHOW EVENTS
-========================= */
-
-function showEvents(dateString) {
-
-    const eventContainer =
-        document.getElementById(
-            "calendar-events"
+        emptyDay.classList.add(
+            "calendar-empty"
         );
 
 
-    if (!eventContainer) return;
-
-
-    const dayEvents =
-        events.filter(
-            event =>
-                event.date === dateString
+        daysContainer.appendChild(
+            emptyDay
         );
-
-
-    eventContainer.innerHTML = "";
-
-
-    if (dayEvents.length === 0) {
-
-        eventContainer.innerHTML = `
-            <div class="no-events">
-                Nothing planned ♡
-            </div>
-        `;
-
-        return;
 
     }
 
+}
 
-dayEvents.forEach(event => {
+
+/* =========================
+   CREATE EVENT ELEMENT
+========================= */
+
+function createEventElement(
+    event,
+    dateString
+) {
 
     const element =
         document.createElement("button");
 
 
+    element.type = "button";
+
+
     element.classList.add(
-        "calendar-event",
+        "calendar-event"
+    );
+
+
+    element.classList.add(
         event.type
     );
 
 
     element.innerHTML = `
 
-        <div class="event-time">
-            ${event.time}
-        </div>
+        <span class="event-time">
+            ${escapeHTML(event.time)}
+        </span>
 
-        <div class="event-title">
-            ${event.title}
-        </div>
+        <span class="event-title">
+            ${escapeHTML(event.title)}
+        </span>
 
     `;
 
 
+    /* =========================
+       EVENT CLICK
+    ========================= */
+
     element.addEventListener(
         "click",
-        () => {
+        (clickEvent) => {
+
+            /*
+                Empêche le clic de
+                sélectionner aussi
+                la journée.
+            */
+
+            clickEvent.stopPropagation();
+
 
             openEventPanel(
                 event,
@@ -464,13 +531,14 @@ dayEvents.forEach(event => {
     );
 
 
-    eventContainer.appendChild(
-        element
-    );
-
-});
+    return element;
 
 }
+
+
+/* =========================
+   OPEN EVENT PANEL
+========================= */
 
 function openEventPanel(
     event,
@@ -481,6 +549,9 @@ function openEventPanel(
         document.getElementById(
             "event-panel"
         );
+
+
+    if (!panel) return;
 
 
     const title =
@@ -519,46 +590,179 @@ function openEventPanel(
         );
 
 
-    if (!panel) return;
+    /* =========================
+       TITLE
+    ========================= */
+
+    if (title) {
+
+        title.textContent =
+            event.title;
+
+    }
 
 
-    title.textContent =
-        event.title;
+    /* =========================
+       TYPE
+    ========================= */
+
+    if (type) {
+
+        type.textContent =
+            event.type.toUpperCase();
+
+    }
 
 
-    type.textContent =
-        event.type.toUpperCase();
+    /* =========================
+       DATE
+    ========================= */
+
+    if (date) {
+
+        const eventDate =
+            new Date(
+                `${dateString}T12:00:00`
+            );
 
 
-    time.textContent =
-        event.time || "All day";
+        date.textContent =
+            eventDate.toLocaleDateString(
+                "en-US",
+                {
+                    weekday: "long",
+                    month: "long",
+                    day: "numeric"
+                }
+            );
+
+    }
 
 
-    description.textContent =
-        event.description;
+    /* =========================
+       TIME
+    ========================= */
+
+    if (time) {
+
+        time.textContent =
+            event.time || "All day";
+
+    }
 
 
-    location.textContent =
-        `♡ ${event.location}`;
+    /* =========================
+       DESCRIPTION
+    ========================= */
+
+    if (description) {
+
+        description.textContent =
+            event.description || "";
+
+    }
 
 
-    const eventDate =
-        new Date(
-            `${dateString}T12:00:00`
+    /* =========================
+       LOCATION
+    ========================= */
+
+    if (location) {
+
+        location.textContent =
+            event.location
+                ? `♡ ${event.location}`
+                : "";
+
+    }
+
+
+    /* =========================
+       EVENT TYPE
+    ========================= */
+
+    panel.classList.remove(
+        "twitch",
+        "youtube",
+        "work",
+        "personal"
+    );
+
+
+    panel.classList.add(
+        event.type
+    );
+
+
+    /* =========================
+       OPEN
+    ========================= */
+
+    panel.classList.add(
+        "open"
+    );
+
+}
+
+
+/* =========================
+   CLOSE EVENT PANEL
+========================= */
+
+function closeEventPanel() {
+
+    const panel =
+        document.getElementById(
+            "event-panel"
         );
 
 
-    date.textContent =
-        eventDate.toLocaleDateString(
-            "en-US",
-            {
-                weekday: "long",
-                month: "long",
-                day: "numeric"
-            }
-        );
+    panel?.classList.remove(
+        "open"
+    );
+
+}
 
 
-    panel.classList.add("open");
+/* =========================
+   DATE FORMAT
+========================= */
+
+function formatDate(
+    year,
+    month,
+    day
+) {
+
+    const formattedMonth =
+        String(month + 1)
+            .padStart(2, "0");
+
+
+    const formattedDay =
+        String(day)
+            .padStart(2, "0");
+
+
+    return `${year}-${formattedMonth}-${formattedDay}`;
+
+}
+
+
+/* =========================
+   ESCAPE HTML
+========================= */
+
+function escapeHTML(text) {
+
+    const div =
+        document.createElement("div");
+
+
+    div.textContent =
+        text;
+
+
+    return div.innerHTML;
 
 }

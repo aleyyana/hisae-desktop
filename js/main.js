@@ -5,6 +5,8 @@ import  {initCalendar} from "./apps/calendar.js";
 import { initNotes } from "./apps/notes.js";
 import { initGallery } from "./apps/gallery.js";
 import { initMessages } from "./apps/messages.js";
+import { initDiscord } from "./apps/discord.js";
+import { initSafari } from "./apps/safari.js";
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -15,5 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initNotes();
     initGallery();
     initMessages();
+    initDiscord();
+    initSafari();
 
 });
