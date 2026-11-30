@@ -293,7 +293,6 @@ button {
 .calendar-window {
     width: 520px;
     height: 430px;
-    display: flex;
     flex-direction: column;
 }
 
@@ -333,7 +332,6 @@ button {
     width: 1000px;
     height: 650px;
 
-    display: flex;
     flex-direction: column;
 }
 
@@ -1262,7 +1260,6 @@ button {
 .trash-window {
     width: 820px;
     height: 520px;
-    display: flex;
     flex-direction: column;
 }
 
