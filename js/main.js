@@ -8,6 +8,10 @@ import { initMessages } from "./apps/messages.js";
 import { initDiscord } from "./apps/discord.js";
 import { initSafari } from "./apps/safari.js";
 import { initNetflix } from "./apps/netlfix.js";
+import { initAppleMusic } from "./apps/music.js";
+import { initCorbeille } from "./apps/corbeille.js";
+import { initGames } from "./desktop/games.js";
+import { initWidgets } from "./desktop/widgets.js";
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -21,5 +25,9 @@ document.addEventListener("DOMContentLoaded", () => {
     initDiscord();
     initSafari();
     initNetflix();
+    initAppleMusic();
+    initCorbeille();
+    initGames();
+    initWidgets();
 
 });

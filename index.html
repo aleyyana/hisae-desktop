@@ -154,6 +154,281 @@
 
         </section>
 
+        <!-- =========================================
+                        DESKTOP WIDGETS
+        ========================================= -->
+
+    <section class="desktop-widgets" id="desktop-widgets">
+
+        <!-- CLOCK -->
+        <article
+            class="desktop-widget widget-clock"
+            data-widget="clock"
+        >
+            <div class="widget-drag-handle">
+
+                <span class="widget-label">
+                    CLOCK
+                </span>
+
+            </div>
+
+            <div class="clock-time" id="widget-clock-time">
+                00:00
+            </div>
+
+            <div class="clock-date" id="widget-clock-date">
+                Saturday, November 29
+            </div>
+        </article>
+
+
+        <!-- MUSIC -->
+        <article
+            class="desktop-widget widget-music"
+            data-widget="music"
+        >
+
+            <div class="widget-drag-handle">
+
+                <span class="widget-label">
+                    ♫ NOW PLAYING
+                </span>
+
+                <button
+                    class="widget-open-button"
+                    data-widget-open="music"
+                    title="Open Music"
+                >
+                    ↗
+                </button>
+
+            </div>
+
+            <div class="music-widget-main">
+
+                <img
+                    id="widget-music-cover"
+                    src=""
+                    alt=""
+                >
+
+                <div class="music-widget-info">
+
+                    <div
+                        class="music-widget-title"
+                        id="widget-music-title"
+                    >
+                        Nothing Playing
+                    </div>
+
+                    <div
+                        class="music-widget-artist"
+                        id="widget-music-artist"
+                    >
+                        —
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="music-widget-progress">
+
+                <div
+                    class="music-widget-progress-bar"
+                    id="widget-music-progress"
+                ></div>
+
+            </div>
+
+            <div class="music-widget-controls">
+
+                <button
+                    type="button"
+                    id="widget-music-previous"
+                >
+                    ‹
+                </button>
+
+                <button
+                    type="button"
+                    id="widget-music-play"
+                    class="music-widget-play"
+                >
+                    ▶
+                </button>
+
+                <button
+                    type="button"
+                    id="widget-music-next"
+                >
+                    ›
+                </button>
+
+            </div>
+
+        </article>
+
+
+        <!-- TODO -->
+        <article
+            class="desktop-widget widget-todo"
+            data-widget="todo"
+        >
+
+            <div class="widget-drag-handle">
+
+                <span class="widget-label">
+                    ✓ TO-DO
+                </span>
+
+            </div>
+
+            <div
+                class="todo-list"
+                id="widget-todo-list"
+            ></div>
+
+            <form
+                class="todo-add-form"
+                id="widget-todo-form"
+            >
+
+                <input
+                    type="text"
+                    id="widget-todo-input"
+                    placeholder="Add a task..."
+                    autocomplete="off"
+                >
+
+                <button type="submit">
+                    +
+                </button>
+
+            </form>
+
+        </article>
+
+
+        <!-- GALLERY -->
+        <article
+            class="desktop-widget widget-gallery"
+            data-widget="gallery"
+        >
+
+            <div class="widget-drag-handle">
+
+                <span class="widget-label">
+                    PHOTOS
+                </span>
+
+                <button
+                    class="widget-open-button"
+                    data-widget-open="gallery"
+                    title="Open Gallery"
+                >
+                    ↗
+                </button>
+
+            </div>
+
+            <div
+                class="gallery-widget-grid"
+                id="widget-gallery-grid"
+            ></div>
+
+            <div
+                class="gallery-widget-count"
+                id="widget-gallery-count"
+            >
+                0 Photos
+            </div>
+
+        </article>
+
+
+        <!-- DEVICES -->
+        <article
+            class="desktop-widget widget-devices"
+            data-widget="devices"
+        >
+
+            <div class="widget-drag-handle">
+
+                <span class="widget-label">
+                    🔋 DEVICES
+                </span>
+
+            </div>
+
+            <div
+                class="device-list"
+                id="widget-device-list"
+            ></div>
+
+        </article>
+
+
+        <!-- WEATHER -->
+        <article
+            class="desktop-widget widget-weather"
+            data-widget="weather"
+        >
+
+            <div class="widget-drag-handle">
+
+                <span class="widget-label">
+                    WEATHER
+                </span>
+
+            </div>
+
+            <div class="weather-main">
+
+                <div
+                    class="weather-icon"
+                    id="widget-weather-icon"
+                >
+                    ☁
+                </div>
+
+                <div>
+
+                    <div
+                        class="weather-temperature"
+                        id="widget-weather-temperature"
+                    >
+                        12°
+                    </div>
+
+                    <div
+                        class="weather-description"
+                        id="widget-weather-description"
+                    >
+                        Mostly cloudy
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div
+                class="weather-location"
+                id="widget-weather-location"
+            >
+                Brussels
+            </div>
+
+            <div
+                class="weather-forecast"
+                id="widget-weather-forecast"
+            ></div>
+
+        </article>
+
+    </section>
+
 
 
         <!-- =================================================
@@ -1673,6 +1948,559 @@
 
 </section>
 
+         <!-- ================= apple music ================= -->
+
+    <section
+        class="window apple-music-window"
+        id="music"
+        data-app="music"
+        style="left: 18%; top: 10%;"
+    >
+        <div class="window-header">
+            <div class="window-buttons">
+                <button class="window-button close" aria-label="Close"></button>
+                <button class="window-button minimize" aria-label="Minimize"></button>
+                <button class="window-button maximize" aria-label="Maximize"></button>
+            </div>
+
+            <div class="window-title">Music</div>
+        </div>
+
+        <div class="apple-music-app">
+
+            <!-- SIDEBAR -->
+            <aside class="music-sidebar">
+
+                <div class="music-sidebar-section">
+                    <div class="music-sidebar-title">Apple Music</div>
+
+                    <button class="music-nav-item active" data-music-view="listen-now">
+                        <span>⌂</span>
+                        <span>Listen Now</span>
+                    </button>
+
+                    <button class="music-nav-item" data-music-view="browse">
+                        <span>◈</span>
+                        <span>Browse</span>
+                    </button>
+
+                    <button class="music-nav-item" data-music-view="radio">
+                        <span>◉</span>
+                        <span>Radio</span>
+                    </button>
+                </div>
+
+                <div class="music-sidebar-section">
+                    <div class="music-sidebar-title">Library</div>
+
+                    <button class="music-nav-item" data-music-view="recently-added">
+                        <span>＋</span>
+                        <span>Recently Added</span>
+                    </button>
+
+                    <button class="music-nav-item" data-music-view="artists">
+                        <span>♙</span>
+                        <span>Artists</span>
+                    </button>
+
+                    <button class="music-nav-item" data-music-view="albums">
+                        <span>▣</span>
+                        <span>Albums</span>
+                    </button>
+
+                    <button class="music-nav-item" data-music-view="songs">
+                        <span>♫</span>
+                        <span>Songs</span>
+                    </button>
+                </div>
+
+                <div class="music-sidebar-section">
+                    <div class="music-sidebar-title">Playlists</div>
+
+                    <button class="music-playlist-item" data-playlist="late-night">
+                        <span class="music-playlist-dot"></span>
+                        3:17 AM thoughts ♡
+                    </button>
+
+                    <button class="music-playlist-item" data-playlist="red">
+                        <span class="music-playlist-dot"></span>
+                        red lipstick & bad decisions
+                    </button>
+
+                    <button class="music-playlist-item" data-playlist="do-not-disturb">
+                        <span class="music-playlist-dot"></span>
+                        do not disturb
+                    </button>
+
+                    <button class="music-playlist-item" data-playlist="comfort">
+                        <span class="music-playlist-dot"></span>
+                        songs that hurt a little
+                    </button>
+                </div>
+
+            </aside>
+
+            <!-- MAIN -->
+            <main class="music-main">
+
+                <div class="music-main-header">
+                    <div>
+                        <h2 id="music-page-title">Listen Now</h2>
+                        <span id="music-page-subtitle">
+                            Good evening, Hisae.
+                        </span>
+                    </div>
+
+                    <div class="music-search-wrapper">
+                        <span>⌕</span>
+                        <input
+                            type="text"
+                            id="music-search"
+                            placeholder="Search"
+                            autocomplete="off"
+                        >
+                    </div>
+                </div>
+
+                <div class="music-content" id="music-content"></div>
+
+            </main>
+
+            <!-- MINI PLAYER -->
+            <div class="music-player">
+
+                <div class="music-current">
+                    <div
+                        class="music-current-cover"
+                        id="music-current-cover"
+                    ></div>
+
+                    <div class="music-current-info">
+                        <span id="music-current-title">
+                            Nothing playing
+                        </span>
+
+                        <small id="music-current-artist">
+                            —
+                        </small>
+                    </div>
+
+                    <button
+                        class="music-like-button"
+                        id="music-like"
+                        aria-label="Favorite"
+                    >
+                        ♡
+                    </button>
+                </div>
+
+                <div class="music-controls">
+
+                    <div class="music-control-buttons">
+                        <button id="music-previous" aria-label="Previous">
+                            ↶
+                        </button>
+
+                        <button
+                            id="music-play"
+                            class="music-play-main"
+                            aria-label="Play"
+                        >
+                            ▶
+                        </button>
+
+                        <button id="music-next" aria-label="Next">
+                            ↷
+                        </button>
+                    </div>
+
+                    <div class="music-progress-row">
+                        <span id="music-current-time">0:00</span>
+
+                        <div class="music-progress">
+                            <div
+                                class="music-progress-fill"
+                                id="music-progress-fill"
+                            ></div>
+                        </div>
+
+                        <span id="music-duration">0:00</span>
+                    </div>
+
+                </div>
+
+                <div class="music-player-actions">
+
+                    <button id="music-queue" aria-label="Queue">
+                        ≡
+                    </button>
+
+                    <button id="music-volume" aria-label="Volume">
+                        ♫
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- NOW PLAYING -->
+            <div class="music-now-playing" id="music-now-playing">
+
+                <button
+                    class="music-now-playing-close"
+                    id="music-now-playing-close"
+                >
+                    ×
+                </button>
+
+                <div class="music-now-playing-inner">
+
+                    <div
+                        class="music-large-cover"
+                        id="music-large-cover"
+                    ></div>
+
+                    <div class="music-large-info">
+
+                        <span class="music-playing-label">
+                            NOW PLAYING
+                        </span>
+
+                        <h1 id="music-large-title">
+                            Nothing playing
+                        </h1>
+
+                        <h2 id="music-large-artist">
+                            —
+                        </h2>
+
+                        <p id="music-large-album">
+                            —
+                        </p>
+
+                        <div class="music-large-progress">
+
+                            <div class="music-large-progress-bar">
+                                <div
+                                    id="music-large-progress-fill"
+                                ></div>
+                            </div>
+
+                            <div class="music-large-times">
+                                <span id="music-large-current">
+                                    0:00
+                                </span>
+
+                                <span id="music-large-duration">
+                                    0:00
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <div class="music-large-controls">
+
+                            <button id="music-large-previous">
+                                ↶
+                            </button>
+
+                            <button
+                                id="music-large-play"
+                                class="music-large-play"
+                            >
+                                ▶
+                            </button>
+
+                            <button id="music-large-next">
+                                ↷
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <section
+        class="window trash-window"
+        id="trash"
+        data-app="trash"
+        style="left: 28%; top: 18%;"
+    >
+        <div class="window-header">
+            <div class="window-buttons">
+                <button class="window-button close" aria-label="Close"></button>
+                <button class="window-button minimize" aria-label="Minimize"></button>
+                <button class="window-button maximize" aria-label="Maximize"></button>
+            </div>
+
+            <div class="window-title">Trash</div>
+        </div>
+
+        <div class="trash-app">
+
+            <div class="trash-toolbar">
+
+                <div class="trash-toolbar-left">
+                    <button id="trash-back" class="trash-toolbar-button">
+                        ‹
+                    </button>
+
+                    <button id="trash-forward" class="trash-toolbar-button">
+                        ›
+                    </button>
+
+                    <div class="trash-toolbar-separator"></div>
+
+                    <span class="trash-folder-icon">🗑️</span>
+
+                    <div>
+                        <strong>Trash</strong>
+                        <small id="trash-count">0 items</small>
+                    </div>
+                </div>
+
+                <div class="trash-toolbar-right">
+
+                    <button
+                        id="trash-empty"
+                        class="trash-empty-button"
+                    >
+                        Empty Trash
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="trash-content">
+
+                <div class="trash-list-header">
+                    <span>Name</span>
+                    <span>Date Deleted</span>
+                    <span>Size</span>
+                    <span>Kind</span>
+                </div>
+
+                <div
+                    class="trash-file-list"
+                    id="trash-file-list"
+                ></div>
+
+            </div>
+
+            <div class="trash-statusbar">
+
+                <span id="trash-status">
+                    0 items
+                </span>
+
+                <span>
+                    ♡ Hisae's Mac
+                </span>
+
+            </div>
+
+
+            <!-- FILE PREVIEW -->
+
+            <div
+                class="trash-preview"
+                id="trash-preview"
+            >
+
+                <div class="trash-preview-card">
+
+                    <button
+                        id="trash-preview-close"
+                        class="trash-preview-close"
+                    >
+                        ×
+                    </button>
+
+                    <div
+                        class="trash-preview-icon"
+                        id="trash-preview-icon"
+                    >
+                        📄
+                    </div>
+
+                    <h3 id="trash-preview-name">
+                        File
+                    </h3>
+
+                    <p id="trash-preview-kind">
+                        Document
+                    </p>
+
+                    <div class="trash-preview-info">
+
+                        <div>
+                            <span>Deleted</span>
+                            <strong id="trash-preview-date">
+                                —
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>Size</span>
+                            <strong id="trash-preview-size">
+                                —
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <div class="trash-preview-actions">
+
+                        <button
+                            id="trash-restore"
+                            class="trash-restore-button"
+                        >
+                            Restore
+                        </button>
+
+                        <button
+                            id="trash-delete"
+                            class="trash-delete-button"
+                        >
+                            Delete Permanently
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- EMPTY CONFIRMATION -->
+
+            <div
+                class="trash-confirm"
+                id="trash-confirm"
+            >
+
+                <div class="trash-confirm-card">
+
+                    <div class="trash-confirm-icon">
+                        🗑️
+                    </div>
+
+                    <h3>Empty Trash?</h3>
+
+                    <p>
+                        Are you sure you want to permanently
+                        delete these files?
+                    </p>
+
+                    <div class="trash-confirm-actions">
+
+                        <button
+                            id="trash-cancel-empty"
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                            id="trash-confirm-empty"
+                            class="danger"
+                        >
+                            Empty Trash
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section class="desktop-games">
+
+    <button class="desktop-game" data-game="lol">
+        <img src="https://cdn.simpleicons.org/leagueoflegends" alt="League of Legends">
+        <span>League of Legends</span>
+    </button>
+
+    <button class="desktop-game" data-game="valorant">
+        <img src="https://cdn.simpleicons.org/valorant" alt="VALORANT">
+        <span>VALORANT</span>
+    </button>
+
+    <button class="desktop-game" data-game="sims">
+        <img src="https://cdn.simpleicons.org/thesims" alt="The Sims 4">
+        <span>The Sims 4</span>
+    </button>
+
+    <button class="desktop-game" data-game="stardew">
+        <img src="https://cdn.simpleicons.org/stardewvalley" alt="Stardew Valley">
+        <span>Stardew Valley</span>
+    </button>
+
+    <button class="desktop-game" data-game="minecraft">
+        <img src="https://cdn.simpleicons.org/minecraft" alt="Minecraft">
+        <span>Minecraft</span>
+    </button>
+
+    <button class="desktop-game" data-game="genshin">
+        <img src="https://cdn.simpleicons.org/genshinimpact" alt="Genshin Impact">
+        <span>Genshin Impact</span>
+    </button>
+
+    <button class="desktop-game" data-game="osu">
+        <img src="https://cdn.simpleicons.org/osu" alt="osu!">
+        <span>osu!</span>
+    </button>
+
+    <button class="desktop-game" data-game="steam">
+        <img src="https://cdn.simpleicons.org/steam" alt="Steam">
+        <span>Steam</span>
+    </button>
+
+</section>
+
+<div class="game-launcher" id="game-launcher">
+
+    <div class="game-launcher-window">
+
+        <div class="game-launcher-header">
+            <span id="launcher-title">Game</span>
+            <button id="launcher-close">×</button>
+        </div>
+
+        <div class="game-launcher-content">
+
+            <img id="launcher-icon" src="" alt="">
+
+            <h2 id="launcher-game-name">Game</h2>
+
+            <p id="launcher-status">
+                Ready to launch.
+            </p>
+
+            <div class="launcher-progress">
+                <div id="launcher-progress-bar"></div>
+            </div>
+
+            <button id="launcher-play">
+                PLAY
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
 
 
         <!-- =================================================
@@ -1747,6 +2575,22 @@
                 title="Netflix"
             >
                 🎬
+            </button>
+
+            <button
+                class="dock-item"
+                data-open="music"
+                title="Music"
+            >
+                🎵
+            </button>
+
+            <button
+                class="dock-item"
+                data-open="trash"
+                title="Trash"
+            >
+                🗑️
             </button>
 
 
